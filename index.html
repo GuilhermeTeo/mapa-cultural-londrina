@@ -162,7 +162,7 @@ p{margin:0 0 12px;max-width:66ch;text-wrap:pretty}
 .steps li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:15px}
 .steps b{display:block;color:var(--ink);font:500 21px/1.2 var(--serif);margin-bottom:2px}
 .photos{margin-top:22px;font-size:14px;color:var(--mute)}
-.photos li{margin:4px 0}
+.photos li{margin:4px 0;text-wrap:pretty}
 footer{border-top:1px solid var(--line);padding:28px max(4vw,16px) 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 /* ficha (dialog) */
@@ -184,9 +184,45 @@ dialog[open]{animation:slide .35s cubic-bezier(.16,1,.3,1)}
 .dl dt{color:var(--mute)}
 .dl dd{margin:0}
 .dact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.okn{color:#9fdcb3}.offn{color:var(--mute)}
 .toast{color:#9fdcb3;font-size:14px;min-height:20px}
 .dcredit{margin-top:22px;font-size:13px;color:var(--mute)}
+/* agora em Londrina */
+.agora{padding:26px max(4vw,16px) 30px}
+.agrid{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.5fr) minmax(0,1fr);gap:16px 40px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.agora h2{color:var(--redInk)}
+.anext small,.aopen small{display:block;color:var(--mute);font:600 12.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.anext b{font:500 clamp(24px,2.6vw,32px)/1.1 var(--serif)}
+.anext span{color:var(--soft)}
+.anext a{color:var(--ink)}
+.aopen{justify-self:end;text-align:right}
+.aopen .linkbtn{font:500 clamp(22px,2.3vw,28px)/1.15 var(--serif);color:var(--ink);text-align:right}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9fdcb3;margin-right:8px;vertical-align:2px}
+/* filtros extras e marcas na lista */
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px dashed #5a524b;background:none;color:var(--soft);font:600 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tg button i{width:8px;height:8px;border-radius:50%;background:#9fdcb3}
+.tg button[aria-pressed=true]{border-style:solid;border-color:#9fdcb3;color:#9fdcb3;background:#9fdcb314}
+.rt{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font:500 13.5px/1.3 var(--sans);color:var(--mute)}
+.rt .on{color:#9fdcb3}
+.rt .gr{color:#f1cd7a}
+/* linha do tempo */
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,320px);gap:12px 36px;padding:30px 4px;border-bottom:1px solid var(--line);align-items:start}
+.tl .ya{font:italic 500 clamp(32px,3.4vw,44px)/1 var(--serif);color:var(--ink)}
+.tl h3{font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin-bottom:8px}
+.tl p{color:var(--soft);margin:0 0 8px}
+.tl figure{margin:0;grid-column:3}
+.tl figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#1d1a17}
+.tl figcaption{margin-top:8px;font-size:13px;color:var(--mute);line-height:1.45}
+.tl figcaption a{color:var(--mute)}
+.tl .acts{display:flex;flex-wrap:wrap;gap:4px 18px}
 @media(max-width:900px){
+.agrid{grid-template-columns:minmax(0,1fr)}
+.aopen{justify-self:start;text-align:left}
+.aopen .linkbtn{text-align:left}
+.tl li{grid-template-columns:90px minmax(0,1fr)}
+.tl figure{grid-column:2}
 .fin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto}
 .facts{grid-column:1;grid-row:3;justify-self:start;text-align:left;display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:18px;align-self:end}
 .facts li b{font-size:28px}
@@ -213,6 +249,8 @@ dialog[open]{animation:slide .35s cubic-bezier(.16,1,.3,1)}
 .fprog li{grid-template-columns:minmax(0,1fr);gap:4px}
 .fl{grid-column:1}
 .ods{grid-template-columns:minmax(0,1fr)}
+.tl li{grid-template-columns:minmax(0,1fr);gap:8px}
+.tl figure{grid-column:1}
 dialog{width:100%;border-left:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none;transform:none}dialog[open]{animation:none}.btn svg{transition:none}}
@@ -221,7 +259,7 @@ dialog{width:100%;border-left:0}
 <body>
 <header class="top">
 <a class="brand" href="#inicio">Guia Cultural <i>de</i> Londrina</a>
-<nav aria-label="Seções"><a href="#destaques">Destaques</a><a href="#espacos">Todos os espaços</a><a href="#festivais">Festivais</a><a href="#sobre">Sobre</a></nav>
+<nav aria-label="Seções"><a href="#destaques">Destaques</a><a href="#espacos">Espaços</a><a href="#festivais">Agenda</a><a href="#historia">História</a><a href="#sobre">Sobre</a></nav>
 </header>
 
 <main>
@@ -238,6 +276,10 @@ dialog{width:100%;border-left:0}
 </div>
 </section>
 
+<section class="agora" id="agora" aria-labelledby="t-agora">
+<div class="wrap agrid"><h2 class="meta" id="t-agora">Agora em Londrina</h2><div class="anext" id="anext"></div><div class="aopen" id="aopen"></div></div>
+</section>
+
 <section id="destaques" aria-label="Destaques">
 <div class="reel" id="reel"></div>
 </section>
@@ -247,6 +289,7 @@ dialog{width:100%;border-left:0}
 <div class="head"><h2 id="t-esp">Todos os espaços</h2><p>Os créditos completos: cada espaço cultural mapeado, com ficha própria.</p></div>
 <div class="tools">
 <div class="seg" id="seg" role="group" aria-label="Filtrar por tipo"></div>
+<div class="tg" role="group" aria-label="Mostrar só"><button type="button" id="t-grat" aria-pressed="false">Gratuito</button><button type="button" id="t-aberto" aria-pressed="false"><i></i>Aberto agora</button></div>
 <div class="search"><label class="sr" for="q">Buscar espaço</label><input id="q" type="search" placeholder="Buscar por nome, rua ou bairro" autocomplete="off"></div>
 <div class="status" aria-live="polite"><span id="count"></span><button class="linkbtn" id="clear" type="button" hidden>Limpar filtros</button></div>
 </div>
@@ -260,6 +303,13 @@ dialog{width:100%;border-left:0}
 <div class="ftop"><span class="fcount" id="fcount"></span><div class="ftipos" id="ftipos"></div></div>
 <div class="year" id="months"></div>
 <ol class="fprog" id="fprog"></ol>
+</div>
+</section>
+
+<section class="band hist" id="historia" aria-labelledby="t-hist">
+<div class="wrap">
+<div class="head"><h2 id="t-hist">Londrina no tempo</h2><p>Da chegada dos trilhos em 1934 aos museus reabertos em 2026: os momentos que formaram a cena cultural da cidade, com fotos de época quando existem em licença livre.</p></div>
+<ol class="tl" id="tl"></ol>
 </div>
 </section>
 
@@ -284,6 +334,7 @@ dialog{width:100%;border-left:0}
 <li><b>Requisitos</b>O que o público precisa para visitar um espaço cultural: onde fica, se está aberto, quantas pessoas cabem e como chegar.</li>
 <li><b>Dados</b>Anuário Perfil de Londrina 2026 e Inventário do Patrimônio Histórico-Cultural, organizados em uma lista com filtro e busca.</li>
 <li><b>Tecnologia</b>HTML, CSS e JavaScript, sem servidor. Cada espaço tem um link próprio para compartilhar.</li>
+<li><b>Horários</b>Conferidos em fontes oficiais. O aviso “Aberto agora” usa o horário de Brasília e não considera feriados.</li>
 <li><b>Acessibilidade</b>Contraste AA, navegação por teclado, ficha que fecha com Esc e respeito à opção de reduzir movimento.</li>
 </ul>
 <p style="margin-top:22px"><a class="btn" href="https://github.com/GuilhermeTeo/mapa-cultural-londrina" target="_blank" rel="noopener">Ver o código no GitHub<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a></p>
@@ -316,31 +367,31 @@ dialog{width:100%;border-left:0}
 {
 const L = [
  {id:"ouro",s:"Ouro Verde",cat:"teatro",reg:"centro",lat:-23.310605,lng:-51.1581017,nome:"Cine Teatro Universitário Ouro Verde",end:"Rua Maranhão, 85 - Centro",tel:"(43) 3322-6381",cap:726,st:"a",txt:"Inaugurado em 1952 como cinema, com projeto de Vilanova Artigas. Adquirido pela UEL em 1978 e tombado como patrimônio estadual em 1999, foi reconstruído após o incêndio de 2012."},
- {id:"concha",s:"Concha Acústica",cat:"teatro",reg:"centro",lat:-23.3131357,lng:-51.1578721,nome:"Concha Acústica",end:"Rua Piauí, 130 - Centro",tel:"(43) 3379-7900",cap:500,st:"a",txt:"Palco ao ar livre no coração da cidade, administrado pela CMTU."},
+ {id:"concha",grat:"Acesso livre; alguns eventos cobram ingresso",s:"Concha Acústica",cat:"teatro",reg:"centro",lat:-23.3131357,lng:-51.1578721,nome:"Concha Acústica",end:"Rua Piauí, 130 - Centro",tel:"(43) 3379-7900",cap:500,st:"a",txt:"Palco ao ar livre no coração da cidade, administrado pela CMTU."},
  {id:"maededeus",s:"Teatro Mãe de Deus",cat:"teatro",reg:"centro",lat:-23.3150045,lng:-51.1590322,nome:"Teatro Mãe de Deus",end:"Av. Rio de Janeiro, 700 - Centro",tel:"(43) 3315-7410",cap:535,st:"a",txt:"Teatro de grande porte no Centro, usado para espetáculos, formaturas e eventos."},
  {id:"crystal",s:"Crystal Palace",cat:"teatro",reg:"centro",lat:-23.3107196,lng:-51.1644577,nome:"Teatro Crystal Palace",end:"Rua Quintino Bocaiúva, 15 - Centro",tel:"(43) 3315-1515",cap:400,st:"a",txt:"Teatro dentro do Hotel Crystal Palace."},
  {id:"sesc",s:"SESC Centro",cat:"teatro",reg:"centro",lat:-23.3074536,lng:-51.1651416,nome:"SESC Londrina Centro",end:"Rua Fernando de Noronha, 264 - Centro",tel:"(43) 3305-7800",cap:300,st:"a",txt:"Salão social (300 lugares) e sala de espetáculos (70 lugares)."},
- {id:"cadeiao",s:"SESC Cadeião",cat:"teatro",reg:"centro",lat:-23.3095402,lng:-51.1536797,nome:"SESC Cadeião Cultural",end:"Rua Sergipe, 52 - Centro",tel:"(43) 3572-7700",cap:60,st:"a",txt:"Centro cultural do SESC com sala de espetáculos e oficinas."},
+ {id:"cadeiao",s:"SESC Cadeião",cat:"teatro",reg:"centro",lat:-23.3095402,lng:-51.1536797,nome:"SESC Cadeião Cultural",end:"Rua Sergipe, 52 - Centro",tel:"(43) 3572-7700",cap:60,st:"a",txt:"Antiga cadeia pública transformada em centro cultural do SESC, com sala de espetáculos, oficinas e o Museu do Café."},
  {id:"aml",s:"AML Cultural",cat:"teatro",reg:"centro",lat:-23.3129815,lng:-51.1583509,nome:"Espaço AML Cultural",end:"Rua Maestro Egídio C. do Amaral, 130 - Centro",tel:"(43) 3066-1313",cap:126,st:"a",txt:"Espaço cultural com auditório para apresentações."},
  {id:"casacultura",s:"Casa de Cultura UEL",cat:"teatro",reg:"centro",lat:-23.312732,lng:-51.1560504,nome:"Casa de Cultura UEL: Barracão Vermelho",end:"Av. Celso Garcia Cid, 205",tel:"(43) 3322-1030",cap:150,st:"a",txt:"Palco principal da Casa de Cultura da Universidade Estadual de Londrina."},
  {id:"zaqueu",s:"Zaqueu de Melo",cat:"teatro",reg:"centro",lat:-23.31236,lng:-51.15862,nome:"Teatro Zaqueu de Melo",end:"Av. Rio de Janeiro, 413 - Centro",tel:"(43) 3337-6238",cap:null,st:"f",txt:"Teatro municipal no mesmo prédio da Biblioteca Pública."},
- {id:"zerao",s:"Zerão",cat:"teatro",reg:"sul",lat:-23.322905,lng:-51.163641,nome:"Zerão (Anfiteatro Rev. Jonas Dias Martins)",end:"Rua Gomes Carneiro, s/nº (perto do Moringão)",tel:"(43) 3379-7900",cap:6000,st:"a",txt:"O maior palco da cidade: anfiteatro ao ar livre para cerca de 6 mil pessoas."},
- {id:"lago",s:"Palco Flutuante",cat:"teatro",reg:"sul",lat:-23.3365041,lng:-51.1561045,nome:"Teatro do Lago (Palco Flutuante)",end:"Rua Marcílio Dias, s/nº - margens do Lago Igapó I",tel:"(43) 3379-7900",cap:200,st:"a",txt:"Palco flutuante ao ar livre no Lago Igapó, cartão-postal da cidade."},
+ {id:"zerao",grat:"Acesso livre; alguns eventos cobram ingresso",s:"Zerão",cat:"teatro",reg:"sul",lat:-23.322905,lng:-51.163641,nome:"Zerão (Anfiteatro Rev. Jonas Dias Martins)",end:"Rua Gomes Carneiro, s/nº (perto do Moringão)",tel:"(43) 3379-7900",cap:6000,st:"a",txt:"O maior palco da cidade: anfiteatro ao ar livre para cerca de 6 mil pessoas."},
+ {id:"lago",grat:"Acesso livre; alguns eventos cobram ingresso",s:"Palco Flutuante",cat:"teatro",reg:"sul",lat:-23.3365041,lng:-51.1561045,nome:"Teatro do Lago (Palco Flutuante)",end:"Rua Marcílio Dias, s/nº - margens do Lago Igapó I",tel:"(43) 3379-7900",cap:200,st:"a",txt:"Palco flutuante ao ar livre no Lago Igapó, cartão-postal da cidade."},
  {id:"marista",s:"Teatro Marista",cat:"teatro",reg:"oeste",lat:-23.302666,lng:-51.1807654,nome:"Teatro Marista",end:"Rua Cristiano Machado, 240 - Jd. Campo Belo",tel:"(43) 3374-3600",cap:911,st:"a",txt:"Maior teatro fechado da lista, com 911 lugares."},
- {id:"museuhist",s:"Museu Histórico",cat:"museu",reg:"centro",lat:-23.3082141,lng:-51.1596834,nome:"Museu Histórico de Londrina Padre Carlos Weiss",end:"Rua Benjamin Constant, 900 - Centro",tel:"(43) 3323-0082",cap:null,st:"r",txt:"Desde 1986 no prédio da antiga Estação Ferroviária, mantido pela UEL. Guarda cerca de 1,3 milhão de itens sobre a memória da cidade."},
- {id:"museuarte",s:"Museu de Arte",cat:"museu",reg:"centro",lat:-23.3096254,lng:-51.1594383,nome:"Museu de Arte de Londrina",end:"Rua Sergipe, 640 - Centro",tel:"(43) 3337-6238",cap:null,st:"f",txt:"Ocupa a antiga Estação Rodoviária (1948-1952), um marco da arquitetura moderna da cidade."},
- {id:"catedral",s:"Catedral",cat:"museu",reg:"centro",lat:-23.3120482,lng:-51.1595039,nome:"Catedral Metropolitana de Londrina",end:"Praça Mal. Floriano Peixoto - Centro",tel:null,cap:null,st:"a",txt:"Principal referência do centro histórico, ao lado do Ouro Verde e da Biblioteca Pública."},
- {id:"capelas",s:"Capelas Mãe de Deus",cat:"museu",reg:"centro",lat:-23.3147855,lng:-51.1596972,nome:"Capelas e Salas Históricas do Colégio Mãe de Deus",end:"Rua Goiás, 830 - Centro",tel:"(43) 3878-6800",cap:null,st:"g",txt:"Visitação de segunda a sexta, 8h-12h e 14h-18h, com agendamento."},
- {id:"madre",s:"Casa da Memória",cat:"museu",reg:"sul",lat:-23.3362624,lng:-51.1675944,nome:"Casa da Memória Madre Leônia",end:"Rotatória Rodolfo Massaro, 300 - Jd. Cláudia",tel:"(43) 3339-0808",cap:null,st:"a",txt:"Segunda a sexta, 9h30-11h30 e 14h30-17h30; fins de semana com agendamento."},
- {id:"rural",s:"Museu Sociedade Rural",cat:"museu",reg:"oeste",lat:-23.2886784,lng:-51.2248778,nome:"Museu da Sociedade Rural do Paraná",end:"Av. Tiradentes, 6275 - Pq. Gov. Ney Braga",tel:"(43) 3378-2053",cap:null,st:"g",txt:"A história agrícola do Norte do Paraná. Segunda a sexta, com agendamento."},
- {id:"mct",s:"Museu de Ciência UEL",cat:"museu",reg:"oeste",lat:-23.3245481,lng:-51.2090382,nome:"Museu de Ciência e Tecnologia e Observatório da UEL",end:"Rod. Celso Garcia Cid, km 380 - Campus UEL",tel:"(43) 3371-4805",cap:null,st:"g",txt:"Ciência e astronomia no campus da UEL. Segunda a sexta, com agendamento."},
- {id:"lec",s:"Memorial do LEC",cat:"museu",reg:"leste",lat:-23.3083724,lng:-51.1514281,nome:"Memorial do Londrina Esporte Clube",end:"Av. Jorge Casoni, 1900 - Vila Casoni",tel:"(43) 3322-9756",cap:null,st:"a",txt:"A memória do futebol londrinense. Segunda a sexta 8h-12h e 14h-18h; sábado 8h-12h."},
- {id:"biblio",s:"Biblioteca Pública",cat:"biblio",reg:"centro",lat:-23.3124419,lng:-51.1587191,nome:"Biblioteca Pública Municipal Pedro Viriato Parigot de Souza",end:"Av. Rio de Janeiro, 413 - Centro",tel:"(43) 3371-6500",cap:null,st:"a",txt:"Principal biblioteca da cidade, no prédio do antigo Fórum de Londrina."},
- {id:"infantil",s:"Biblioteca Infantil",cat:"biblio",reg:"centro",lat:-23.3127266,lng:-51.1582334,nome:"Biblioteca Especializada Infantil de Londrina",end:"Rua Maestro Egídio Camargo do Amaral, 110 - Centro",tel:null,cap:null,st:"a",txt:"Biblioteca pública dedicada ao público infantojuvenil."},
- {id:"luppi",s:"Biblioteca Lupércio Luppi",cat:"biblio",reg:"norte",lat:-23.2583372,lng:-51.144976,nome:"Biblioteca Ramal Lupércio Luppi (Centro Cultural Região Norte)",end:"Av. Saul Elkind, 790 - Conj. Aquiles Stenghel",tel:null,cap:null,st:"a",txt:"Empréstimo de livros e atividades culturais na Zona Norte."},
- {id:"adelino",s:"Biblioteca Padre Adelino",cat:"biblio",reg:"norte",lat:-23.2979977,lng:-51.1645851,nome:"Biblioteca Ramal Padre Adelino de Carli",end:"Rua Purus, 45 - Vila Nova",tel:null,cap:null,st:"a",txt:"Biblioteca pública de bairro, com acervo geral."},
- {id:"ceu",s:"Biblioteca do CEU",cat:"biblio",reg:"oeste",lat:-23.289037,lng:-51.203435,nome:"Biblioteca do Centro de Artes e Esportes Unificados (CEU)",end:"Rua Ângelo Gaioto, s/nº",tel:null,cap:null,st:"a",txt:"Biblioteca pública de acervo geral dentro do CEU."},
- {id:"eugenia",s:"Biblioteca Eugênia Monfranati",cat:"biblio",reg:"sul",lat:-23.3739132,lng:-51.1378612,nome:"Biblioteca Municipal Eugênia Monfranati",end:"Av. Guilherme de Almeida, 2260 - Pq. Ouro Branco",tel:null,cap:null,st:"a",txt:"Biblioteca pública de acervo geral na Zona Sul."},
+ {id:"museuhist",s:"Museu Histórico",cat:"museu",reg:"centro",lat:-23.3082141,lng:-51.1596834,nome:"Museu Histórico de Londrina Padre Carlos Weiss",end:"Rua Benjamin Constant, 900 - Centro",tel:"(43) 3323-0082",cap:null,st:"a",txt:"Desde 1986 no prédio da antiga Estação Ferroviária, mantido pela UEL. Guarda cerca de 1,3 milhão de itens sobre a memória da cidade. Reaberto ao público em 28 de maio de 2026."},
+ {id:"museuarte",s:"Museu de Arte",cat:"museu",reg:"centro",lat:-23.3096254,lng:-51.1594383,nome:"Museu de Arte de Londrina",end:"Rua Sergipe, 640 - Centro",tel:"(43) 3337-6238",cap:null,st:"a",grat:"Entrada gratuita",txt:"Ocupa a antiga Estação Rodoviária (1948-1952), projeto de Vilanova Artigas. Reaberto em abril de 2026, abriga o MUPA Londrina, primeira unidade do Museu Paranaense fora de Curitiba."},
+ {id:"catedral",grat:"Entrada gratuita",s:"Catedral",cat:"museu",reg:"centro",lat:-23.3120482,lng:-51.1595039,nome:"Catedral Metropolitana de Londrina",end:"Praça Mal. Floriano Peixoto - Centro",tel:null,cap:null,st:"a",txt:"Principal referência do centro histórico, ao lado do Ouro Verde e da Biblioteca Pública."},
+ {id:"capelas",s:"Capelas Mãe de Deus",cat:"museu",reg:"centro",lat:-23.3147855,lng:-51.1596972,nome:"Capelas e Salas Históricas do Colégio Mãe de Deus",end:"Rua Goiás, 830 - Centro",tel:"(43) 3878-6800",cap:null,st:"g",txt:"Capelas e salas históricas do colégio, abertas à visitação com agendamento."},
+ {id:"madre",s:"Casa da Memória",cat:"museu",reg:"sul",lat:-23.3362624,lng:-51.1675944,nome:"Casa da Memória Madre Leônia",end:"Rotatória Rodolfo Massaro, 300 - Jd. Cláudia",tel:"(43) 3339-0808",cap:null,st:"a",txt:"Espaço de memória dedicado à Madre Leônia. Nos fins de semana, visita com agendamento."},
+ {id:"rural",s:"Museu Sociedade Rural",cat:"museu",reg:"oeste",lat:-23.2886784,lng:-51.2248778,nome:"Museu da Sociedade Rural do Paraná",end:"Av. Tiradentes, 6275 - Pq. Gov. Ney Braga",tel:"(43) 3378-2053",cap:null,st:"g",txt:"A história agrícola do Norte do Paraná, no parque da ExpoLondrina."},
+ {id:"mct",s:"Museu de Ciência UEL",cat:"museu",reg:"oeste",lat:-23.3245481,lng:-51.2090382,nome:"Museu de Ciência e Tecnologia e Observatório da UEL",end:"Rod. Celso Garcia Cid, km 380 - Campus UEL",tel:"(43) 3371-4805",cap:null,st:"g",txt:"Ciência e astronomia no campus da UEL, com visitas para escolas e grupos."},
+ {id:"lec",s:"Memorial do LEC",cat:"museu",reg:"leste",lat:-23.3083724,lng:-51.1514281,nome:"Memorial do Londrina Esporte Clube",end:"Av. Jorge Casoni, 1900 - Vila Casoni",tel:"(43) 3322-9756",cap:null,st:"a",txt:"A memória do Londrina Esporte Clube, o Tubarão, e do futebol da cidade."},
+ {id:"biblio",grat:"Entrada e empréstimo gratuitos",s:"Biblioteca Pública",cat:"biblio",reg:"centro",lat:-23.3124419,lng:-51.1587191,nome:"Biblioteca Pública Municipal Pedro Viriato Parigot de Souza",end:"Av. Rio de Janeiro, 413 - Centro",tel:"(43) 3371-6500",cap:null,st:"a",txt:"Principal biblioteca da cidade, no prédio do antigo Fórum de Londrina."},
+ {id:"infantil",grat:"Entrada e empréstimo gratuitos",s:"Biblioteca Infantil",cat:"biblio",reg:"centro",lat:-23.3127266,lng:-51.1582334,nome:"Biblioteca Especializada Infantil de Londrina",end:"Rua Maestro Egídio Camargo do Amaral, 110 - Centro",tel:null,cap:null,st:"a",txt:"Biblioteca pública dedicada ao público infantojuvenil."},
+ {id:"luppi",grat:"Entrada e empréstimo gratuitos",s:"Biblioteca Lupércio Luppi",cat:"biblio",reg:"norte",lat:-23.2583372,lng:-51.144976,nome:"Biblioteca Ramal Lupércio Luppi (Centro Cultural Região Norte)",end:"Av. Saul Elkind, 790 - Conj. Aquiles Stenghel",tel:null,cap:null,st:"a",txt:"Empréstimo de livros e atividades culturais na Zona Norte."},
+ {id:"adelino",grat:"Entrada e empréstimo gratuitos",s:"Biblioteca Padre Adelino",cat:"biblio",reg:"norte",lat:-23.2979977,lng:-51.1645851,nome:"Biblioteca Ramal Padre Adelino de Carli",end:"Rua Purus, 45 - Vila Nova",tel:null,cap:null,st:"a",txt:"Biblioteca pública de bairro, com acervo geral."},
+ {id:"ceu",grat:"Entrada e empréstimo gratuitos",s:"Biblioteca do CEU",cat:"biblio",reg:"oeste",lat:-23.289037,lng:-51.203435,nome:"Biblioteca do Centro de Artes e Esportes Unificados (CEU)",end:"Rua Ângelo Gaioto, s/nº",tel:null,cap:null,st:"a",txt:"Biblioteca pública de acervo geral dentro do CEU."},
+ {id:"eugenia",grat:"Entrada e empréstimo gratuitos",s:"Biblioteca Eugênia Monfranati",cat:"biblio",reg:"sul",lat:-23.3739132,lng:-51.1378612,nome:"Biblioteca Municipal Eugênia Monfranati",end:"Av. Guilherme de Almeida, 2260 - Pq. Ouro Branco",tel:null,cap:null,st:"a",txt:"Biblioteca pública de acervo geral na Zona Sul."},
  {id:"villarica",s:"Espaço Villa Rica",cat:"cine",reg:"centro",lat:-23.3134798,lng:-51.1583979,nome:"Espaço Villa Rica",end:"Rua Piauí, 211 - Centro",tel:null,cap:null,st:"a",txt:"Antigo Cine Vila Rica (1968), hoje recebe mostras como o Festival Kinoarte de Cinema."},
  {id:"marl",s:"Canto do MARL",cat:"cine",reg:"centro",lat:-23.313823,lng:-51.1555323,nome:"Canto do MARL",end:"Av. Duque de Caxias, 3241",tel:null,cap:null,st:"r",txt:"Espaço do Movimento dos Artistas de Rua de Londrina, reconhecido no inventário do patrimônio cultural."},
  {id:"usina",s:"Usina Cultural",cat:"cine",reg:"leste",lat:-23.3057306,lng:-51.1552794,nome:"Vila Cultural Usina Cultural",end:"Av. Duque de Caxias, 4159 - Vila São Caetano",tel:null,cap:null,st:"r",txt:"Vila Cultural com temporadas teatrais e núcleos de pesquisa e criação. Recebeu espetáculos do FILO 2026."},
@@ -351,7 +402,7 @@ const L = [
 const CATS = {teatro:{nome:"Teatro e palco",pl:"Teatros e palcos",cor:"var(--c-teatro)",tint:"#3a1e19"},museu:{nome:"Museu e patrimônio",pl:"Museus e patrimônio",cor:"var(--c-museu)",tint:"#1c2f24"},biblio:{nome:"Biblioteca",pl:"Bibliotecas",cor:"var(--c-biblio)",tint:"#33291a"},cine:{nome:"Vila Cultural e cinema",pl:"Vilas Culturais e cinema",cor:"var(--c-cine)",tint:"#1d2340"}};
 const REG = {centro:"Centro",norte:"Zona Norte",sul:"Zona Sul",leste:"Zona Leste",oeste:"Zona Oeste"};
 const ST = {a:["Acesso público","b-a"],f:["Fechado para reforma","b-f"],g:["Visita com agendamento","b-g"],r:["Confirme o funcionamento","b-r"]};
-const LIC = {"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/deed.pt-br","Domínio público":""};
+const LIC = {"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/deed.pt-br","CC0":"https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br","Domínio público":""};
 /* destaques do reel: foto livre do Wikimedia Commons + ficha técnica com fatos verificados */
 const REEL = [
  {id:"ouro",titulo:"Ouro Verde",ano:"1952",anoTxt:"Cine Teatro Universitário",file:"Teatro Ouro Verde.jpg",autor:"Cassia Naomi Nakai",lic:"CC BY-SA 4.0",pos:"50% 30%",fatos:[["726","lugares"],["1999","tombado pelo Estado"],["Artigas","projeto de Vilanova Artigas"]]},
@@ -365,19 +416,49 @@ const REEL = [
 ];
 const TIPOS = {teatro:["Teatro e dança","#e0533f"],musica:["Música","#8aa6ff"],cinema:["Cinema","#6fbf8b"],popular:["Festa popular","#e3b04b"],arte:["Arte e literatura","#d7a2e8"],tradicao:["Tradição","#f0b49a"]};
 const FEST = [
- {n:"Carnaval de Londrina",d:"Fevereiro",m:2,tipo:"popular",local:"Programação da Prefeitura",t:"Carnaval popular organizado pela Secretaria Municipal de Cultura, com blocos e atividades em diferentes formatos."},
- {n:"ExpoLondrina",d:"10 a 19 abr.",m:4,tipo:"tradicao",local:"Parque Ney Braga",t:"64ª edição da exposição da Sociedade Rural do Paraná: feira do agro, gastronomia do campo e grandes shows."},
- {n:"FILO",d:"12 a 28 jun.",m:6,tipo:"teatro",local:"Teatros e ruas da cidade",t:"Festival Internacional de Londrina: mais de 50 atrações de teatro, dança e circo, nacionais e internacionais, com parte gratuita."},
- {n:"Reggae Day",d:"20 jun.",m:6,tipo:"musica",local:"Iate Clube Londrina",t:"Festival de reggae com nomes nacionais e a banda londrinense Mama Quilla na abertura."},
- {n:"FIML",d:"10 a 19 jul.",m:7,tipo:"musica",local:"Ouro Verde e bares",sp:"ouro",t:"46º Festival Internacional de Música de Londrina: concertos, cursos e o circuito de bares Giro Londrina."},
- {n:"Festival DOBRA",d:"Julho",m:7,tipo:"arte",local:"Londrina",t:"Festival de arte impressa: feira com mais de 80 expositores de livros e zines, oficinas e shows gratuitos."},
- {n:"Festa Julina",d:"31 jul. e 1º ago.",m:7,tipo:"popular",local:"Praça da Bandeira",t:"Primeira edição da festa julina da cidade, com shows, comidas típicas e entrada gratuita."},
- {n:"Londrina Matsuri",d:"4 a 7 set.",m:9,tipo:"tradicao",local:"Parque Ney Braga",t:"22º Festival da Primavera: mais de 60 atrações de cultura japonesa e asiática, com o Bon Odori de 500 participantes."},
- {n:"Semana Literária do Sesc",d:"Setembro",m:9,tipo:"arte",local:"Sesc Londrina",t:"Encontro com escritores consagrados e novos nomes, debates e oficinas."},
- {n:"Tropicadelia",d:"26 set.",m:9,tipo:"musica",local:"Parque Ney Braga",t:"5ª edição do festival de rap, trap, funk, pop e rock. Classificação 18 anos."},
- {n:"Festival de Dança",d:"Outubro",m:10,tipo:"teatro",local:"Ouro Verde e palcos",sp:"ouro",t:"Festival de Dança de Londrina, com 17 edições até 2025 e companhias como o Balé Teatro Guaíra."},
- {n:"Festival Kinoarte",d:"30 out. a 8 nov.",m:10,tipo:"cinema",local:"Espaço Villa Rica",sp:"villarica",t:"Festival de curtas-metragens com mostras competitivas, oficinas e bate-papos com realizadores."},
- {n:"Aniversário de Londrina",d:"10 dez.",m:12,tipo:"popular",local:"Cidade toda",t:"A cidade comemora sua fundação; o calendário cultural de fim de ano reuniu quase 200 atividades em dezembro de 2025."}
+ {n:"Carnaval de Londrina",a:"2026-02-01",b:"2026-02-28",d:"Fevereiro",m:2,tipo:"popular",local:"Programação da Prefeitura",t:"Carnaval popular organizado pela Secretaria Municipal de Cultura, com blocos e atividades em diferentes formatos."},
+ {n:"ExpoLondrina",a:"2026-04-10",b:"2026-04-19",d:"10 a 19 abr.",m:4,tipo:"tradicao",local:"Parque Ney Braga",t:"64ª edição da exposição da Sociedade Rural do Paraná: feira do agro, gastronomia do campo e grandes shows."},
+ {n:"FILO",a:"2026-06-12",b:"2026-06-28",d:"12 a 28 jun.",m:6,tipo:"teatro",local:"Teatros e ruas da cidade",t:"Festival Internacional de Londrina: mais de 50 atrações de teatro, dança e circo, nacionais e internacionais, com parte gratuita."},
+ {n:"Reggae Day",a:"2026-06-20",b:"2026-06-20",d:"20 jun.",m:6,tipo:"musica",local:"Iate Clube Londrina",t:"Festival de reggae com nomes nacionais e a banda londrinense Mama Quilla na abertura."},
+ {n:"FIML",a:"2026-07-10",b:"2026-07-19",d:"10 a 19 jul.",m:7,tipo:"musica",local:"Ouro Verde e bares",sp:"ouro",t:"46º Festival Internacional de Música de Londrina: concertos, cursos e o circuito de bares Giro Londrina."},
+ {n:"Festival DOBRA",a:"2026-07-01",b:"2026-07-31",d:"Julho",m:7,tipo:"arte",local:"Londrina",t:"Festival de arte impressa: feira com mais de 80 expositores de livros e zines, oficinas e shows gratuitos."},
+ {n:"Festa Julina",a:"2026-07-31",b:"2026-08-01",d:"31 jul. e 1º ago.",m:7,tipo:"popular",local:"Praça da Bandeira",t:"Primeira edição da festa julina da cidade, com shows, comidas típicas e entrada gratuita."},
+ {n:"Londrina Matsuri",a:"2026-09-04",b:"2026-09-07",d:"4 a 7 set.",m:9,tipo:"tradicao",local:"Parque Ney Braga",t:"22º Festival da Primavera: mais de 60 atrações de cultura japonesa e asiática, com o Bon Odori de 500 participantes."},
+ {n:"Semana Literária do Sesc",a:"2026-09-01",b:"2026-09-30",d:"Setembro",m:9,tipo:"arte",local:"Sesc Londrina",t:"Encontro com escritores consagrados e novos nomes, debates e oficinas."},
+ {n:"Tropicadelia",a:"2026-09-26",b:"2026-09-26",d:"26 set.",m:9,tipo:"musica",local:"Parque Ney Braga",t:"5ª edição do festival de rap, trap, funk, pop e rock. Classificação 18 anos."},
+ {n:"Festival de Dança",a:"2026-10-01",b:"2026-10-31",d:"Outubro",m:10,tipo:"teatro",local:"Ouro Verde e palcos",sp:"ouro",t:"Festival de Dança de Londrina, com 17 edições até 2025 e companhias como o Balé Teatro Guaíra."},
+ {n:"Festival Kinoarte",a:"2026-10-30",b:"2026-11-08",d:"30 out. a 8 nov.",m:10,tipo:"cinema",local:"Espaço Villa Rica",sp:"villarica",t:"Festival de curtas-metragens com mostras competitivas, oficinas e bate-papos com realizadores."},
+ {n:"Aniversário de Londrina",a:"2026-12-10",b:"2026-12-10",d:"10 dez.",m:12,tipo:"popular",local:"Cidade toda",t:"A cidade comemora sua fundação; o calendário cultural de fim de ano reuniu quase 200 atividades em dezembro de 2025."}
+];
+
+/* horários conferidos em fontes oficiais (dez. 2026); dias: 0 = domingo ... 6 = sábado */
+const HOR = {
+ museuhist:{t:"Ter. a sex., 9h às 17h30 · sáb., 9h às 17h",h:[[[2,3,4,5],"09:00","17:30"],[[6],"09:00","17:00"]]},
+ biblio:{t:"Seg. a sex., 10h às 18h",h:[[[1,2,3,4,5],"10:00","18:00"]]},
+ cadeiao:{t:"Ter. a sex., 9h às 21h · sáb. e dom., 9h às 18h",h:[[[2,3,4,5],"09:00","21:00"],[[6,0],"09:00","18:00"]]},
+ capelas:{t:"Seg. a sex., 8h às 12h e 14h às 18h, com agendamento",h:[[[1,2,3,4,5],"08:00","12:00"],[[1,2,3,4,5],"14:00","18:00"]]},
+ madre:{t:"Seg. a sex., 9h30 às 11h30 e 14h30 às 17h30",h:[[[1,2,3,4,5],"09:30","11:30"],[[1,2,3,4,5],"14:30","17:30"]]},
+ rural:{t:"Seg. a sex., 9h às 12h e 14h às 17h30, com agendamento",h:[[[1,2,3,4,5],"09:00","12:00"],[[1,2,3,4,5],"14:00","17:30"]]},
+ mct:{t:"Seg. a sex., 8h às 12h e 14h às 17h, com agendamento",h:[[[1,2,3,4,5],"08:00","12:00"],[[1,2,3,4,5],"14:00","17:00"]]},
+ lec:{t:"Seg. a sex., 8h às 12h e 14h às 18h · sáb., 8h às 12h",h:[[[1,2,3,4,5],"08:00","12:00"],[[1,2,3,4,5],"14:00","18:00"],[[6],"08:00","12:00"]]}
+};
+const ARLIVRE = ["concha","zerao","lago"];
+/* linha do tempo: fotos de época quando há licença livre no Commons */
+const HIST = [
+ {ano:"1934",t:"Chegam os trilhos, nasce a cidade",x:"Em 1934 a ferrovia São Paulo-Paraná chega a Londrina, e em 10 de dezembro o município é criado. A estação viraria, décadas depois, o Museu Histórico.",sp:"museuhist",foto:{file:"Inauguracao spp londrina 1934.png",autor:"Autor desconhecido",lic:"Domínio público",cap:"Festa pela chegada dos trilhos da São Paulo-Paraná, 1934"}},
+ {ano:"1942",t:"A cidade pioneira cresce",x:"Oito anos depois da fundação, Londrina já tem hospitais, comércio e ruas cheias. A foto mostra a Casa de Saúde e Maternidade Rocha Loures.",foto:{file:"Casa de Saúde e Maternidade Rocha Loures - Londrina (PR).jpg",autor:"Londrina Histórica",lic:"CC0",cap:"Casa de Saúde e Maternidade Rocha Loures, 1942"}},
+ {ano:"1952",t:"Artigas desenha a cidade moderna",x:"Ficam prontos o Cine Ouro Verde e a Estação Rodoviária, os dois com projeto de Vilanova Artigas. A rodoviária é hoje o Museu de Arte.",sp:"ouro",foto:{file:"Teatro Ouro Verde (antes do incêndio de 2016).jpg",autor:"Cassia Naomi Nakai",lic:"CC BY-SA 4.0",cap:"O Ouro Verde em 2010, antes do incêndio"}},
+ {ano:"1968",t:"Nasce o FILO",x:"Começa o Festival Internacional de Londrina, um dos festivais de teatro mais antigos do país.",ev:"FILO"},
+ {ano:"Anos 70",t:"O Ouro Verde vira teatro da UEL",x:"O cinema passa para a Universidade Estadual de Londrina e se torna o Cine Teatro Universitário. Em 1970 começa também o acervo do Museu Histórico.",sp:"ouro"},
+ {ano:"1981",t:"Primeiro FIML",x:"O Festival Internacional de Música de Londrina faz sua primeira edição; em 2026 chegou à 46ª.",ev:"FIML"},
+ {ano:"1986",t:"O museu vai para a estação",x:"O Museu Histórico se muda para o prédio da antiga Estação Ferroviária, onde está até hoje.",sp:"museuhist",reel:"museuhist"},
+ {ano:"1999",t:"Ouro Verde tombado",x:"O Estado do Paraná tomba o Ouro Verde como patrimônio cultural."},
+ {ano:"2002",t:"Lei do PROMIC",x:"A Lei Municipal 8.984 cria o Programa Municipal de Incentivo à Cultura, que financia artistas e grupos da cidade."},
+ {ano:"2003",t:"Kinoarte",x:"Nasce o Instituto de Cinema e Vídeo de Londrina, que hoje organiza o Festival Kinoarte.",ev:"Festival Kinoarte"},
+ {ano:"2012",t:"O incêndio",x:"Em 12 de fevereiro, um incêndio destrói o interior do Ouro Verde. A cidade se mobiliza pela reconstrução."},
+ {ano:"2017",t:"O Ouro Verde reabre",x:"Em 30 de junho, o teatro é reinaugurado, com a fachada de Artigas preservada.",sp:"ouro",reel:"ouro"},
+ {ano:"2018",t:"Da cadeia ao centro cultural",x:"A antiga cadeia pública do Centro é entregue ao SESC e vira o Cadeião Cultural.",sp:"cadeiao"},
+ {ano:"2026",t:"Museus de portas abertas",x:"O Museu de Arte reabre em abril, com o MUPA Londrina, e o Museu Histórico volta a receber o público em maio.",sp:"museuarte",reel:"museuarte"}
 ];
 
 const $ = id => document.getElementById(id);
@@ -390,10 +471,29 @@ const rota = p => "https://www.google.com/maps/dir/?api=1&destination=" + p.lat 
 const arrow = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>';
 const creditoHTML = r => `Foto: <a href="${pagina(r.file)}" target="_blank" rel="noopener">${esc(r.autor)}</a> · ${LIC[r.lic]?`<a href="${LIC[r.lic]}" target="_blank" rel="noopener">${esc(r.lic)}</a>`:esc(r.lic)} · Wikimedia Commons`;
 
+/* horário: tudo calculado no fuso de Londrina */
+const DIAS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const agoraSP = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {d:DIAS.indexOf(p.weekday), m:(+p.hour)*60+(+p.minute), iso:`${p.year}-${p.month}-${p.day}`};
+};
+const AGORA = agoraSP();
+const mins = t => (+t.slice(0,2))*60 + (+t.slice(3));
+const hh = t => +t.slice(0,2) + "h" + (t.slice(3)==="00" ? "" : t.slice(3));
+function situacao(p){
+  const H = HOR[p.id]; if(!H || p.st==="f") return null;
+  const hoje = H.h.filter(x=>x[0].includes(AGORA.d)).sort((a,b)=>mins(a[1])-mins(b[1]));
+  const ab = hoje.find(x=>AGORA.m>=mins(x[1]) && AGORA.m<mins(x[2]));
+  if(ab) return {aberto:true, txt:"Aberto agora, fecha às "+hh(ab[2])};
+  const prox = hoje.find(x=>AGORA.m<mins(x[1]));
+  return {aberto:false, txt: prox ? "Fechado agora, abre às "+hh(prox[1]) : "Fechado agora"};
+}
+const horarioTxt = p => HOR[p.id] ? HOR[p.id].t : ARLIVRE.includes(p.id) ? "Espaço ao ar livre; horários conforme os eventos" : p.cat==="teatro" ? "Conforme a programação de cada espetáculo" : "Confirme antes de ir" + (p.tel ? " pelo telefone" : " nos canais oficiais");
+
 /* números da abertura */
 {
   const n = c => L.filter(p=>p.cat===c).length;
-  $("counts").innerHTML = `Neste guia: ${REEL.length} destaques em foto, <a href="#espacos">${L.length} espaços</a> e <a href="#festivais">${FEST.length} eventos no ano</a>.`;
+  $("counts").innerHTML = `Neste guia: ${REEL.length} destaques em foto, <a href="#espacos">${L.length} espaços</a> e <a href="#festivais">${FEST.length} eventos no ano</a> e <a href="#historia">${HIST.length} momentos da história</a>.`;
 }
 
 /* reel */
@@ -444,20 +544,29 @@ $("reel").innerHTML = REEL.map((r,i)=>{
 }
 
 /* todos os espaços */
-const st = {cat:"", q:""};
+const st = {cat:"", q:"", grat:false, aberto:false};
 $("seg").innerHTML = `<button type="button" data-cat="" aria-pressed="true">Todos</button>` + Object.entries(CATS).map(([k,c])=>`<button type="button" data-cat="${k}" aria-pressed="false"><i style="background:${c.cor}"></i>${c.pl}</button>`).join("");
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function rowTags(p){
+  const sit = situacao(p), t = [];
+  if(sit) t.push(`<span class="${sit.aberto?"on":""}">${sit.aberto?'<i class="dot"></i>':""}${esc(sit.txt)}</span>`);
+  if(p.grat) t.push(`<span class="gr">Gratuito</span>`);
+  return t.length ? `<span class="rt">${t.join("")}</span>` : "";
+}
 function lista(){
   const q = norm(st.q.trim());
-  const v = L.filter(p=>(!st.cat || p.cat===st.cat) && (!q || norm(p.nome+" "+p.s+" "+p.end+" "+REG[p.reg]).includes(q)));
+  const v = L.filter(p=>(!st.cat || p.cat===st.cat) && (!st.grat || p.grat) && (!st.aberto || situacao(p)?.aberto) && (!q || norm(p.nome+" "+p.s+" "+p.end+" "+REG[p.reg]).includes(q)));
   $("count").textContent = v.length===L.length ? `${L.length} espaços` : `${v.length} de ${L.length} espaços`;
-  $("clear").hidden = !st.cat && !st.q;
-  $("list").innerHTML = v.length ? v.map((p,i)=>`<li><button class="row" type="button" data-open="${p.id}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(p.nome)}</span><span class="ty"><i style="background:${CATS[p.cat].cor}"></i>${esc(CATS[p.cat].nome)}</span><span class="rg">${esc(REG[p.reg])}</span>${arrow}</button></li>`).join("")
-    : `<li class="empty">Nenhum espaço com “${esc(st.q)}”${st.cat?` em ${esc(CATS[st.cat].pl.toLowerCase())}`:""}. <button class="linkbtn" type="button" data-clear>Limpar filtros</button></li>`;
+  $("clear").hidden = !st.cat && !st.q && !st.grat && !st.aberto;
+  $("list").innerHTML = v.length ? v.map((p,i)=>`<li><button class="row" type="button" data-open="${p.id}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(p.nome)}${rowTags(p)}</span><span class="ty"><i style="background:${CATS[p.cat].cor}"></i>${esc(CATS[p.cat].nome)}</span><span class="rg">${esc(REG[p.reg])}</span>${arrow}</button></li>`).join("")
+    : `<li class="empty">Nenhum espaço${st.q?` com “${esc(st.q)}”`:""}${st.cat?` em ${esc(CATS[st.cat].pl.toLowerCase())}`:""}${st.grat?", gratuito":""}${st.aberto?", aberto agora":""}. <button class="linkbtn" type="button" data-clear>Limpar filtros</button></li>`;
 }
 $("seg").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; st.cat=b.dataset.cat; [...$("seg").children].forEach(x=>x.setAttribute("aria-pressed",String(x===b))); lista();});
 $("q").addEventListener("input",e=>{st.q=e.target.value; lista();});
-const limpar = () => {st.cat=""; st.q=""; $("q").value=""; [...$("seg").children].forEach((x,i)=>x.setAttribute("aria-pressed",String(i===0))); lista();};
+const toggle = (k,b,v=!st[k]) => {st[k]=v; b.setAttribute("aria-pressed",String(v)); lista();};
+$("t-grat").addEventListener("click",e=>toggle("grat",e.currentTarget));
+$("t-aberto").addEventListener("click",e=>toggle("aberto",e.currentTarget));
+const limpar = () => {st.cat=""; st.q=""; $("q").value=""; st.grat=st.aberto=false; $("t-grat").setAttribute("aria-pressed","false"); $("t-aberto").setAttribute("aria-pressed","false"); [...$("seg").children].forEach((x,i)=>x.setAttribute("aria-pressed",String(i===0))); lista();};
 $("clear").addEventListener("click",limpar);
 $("list").addEventListener("click",e=>{ if(e.target.closest("[data-clear]")) limpar(); });
 lista();
@@ -471,15 +580,48 @@ lista();
   $("fcount").textContent = FEST.length + " eventos no ano";
 }
 
+/* agora em Londrina: o que acontece nos próximos 7 dias e o que está aberto */
+{
+  const dia = iso => new Date(iso+"T12:00:00Z").getTime(), hoje = dia(AGORA.iso), D = 864e5;
+  const dataLonga = iso => new Date(iso+"T12:00:00Z").toLocaleDateString("pt-BR",{day:"numeric",month:"long",timeZone:"UTC"});
+  const link = f => `<a href="#ev-${FEST.indexOf(f)}">${esc(f.n)}</a>`;
+  const semana = FEST.filter(f=>dia(f.a)<=hoje+7*D && dia(f.b)>=hoje);
+  const prox = FEST.filter(f=>dia(f.a)>hoje).sort((a,b)=>dia(a.a)-dia(b.a))[0];
+  let h;
+  if(semana.length){
+    h = `<small>Acontece esta semana</small>` + semana.map(f=>{const ja=dia(f.a)<=hoje; const n=Math.round((dia(f.a)-hoje)/D); return `<b>${link(f)}</b> <span>· ${ja?"em andamento até "+dataLonga(f.b):n===1?"amanhã":"em "+n+" dias, "+dataLonga(f.a)}</span>`;}).join("<br>");
+  } else if(prox){
+    const n = Math.round((dia(prox.a)-hoje)/D);
+    h = `<small>Próximo na agenda</small><b>${link(prox)}</b> <span>· ${esc(prox.d)}, daqui a ${n} dias</span>`;
+  } else {
+    h = `<small>Agenda</small><b>Programação de ${new Date(hoje).getUTCFullYear()+1} em breve</b> <span>· as datas saem nos canais oficiais</span>`;
+  }
+  $("anext").innerHTML = h;
+  const abertos = L.filter(p=>situacao(p)?.aberto).length;
+  $("aopen").innerHTML = abertos
+    ? `<small>Neste momento</small><button class="linkbtn" type="button" id="verAbertos"><i class="dot"></i>${abertos} ${abertos===1?"espaço aberto":"espaços abertos"}</button>`
+    : `<small>Neste momento</small><span class="linkbtn" style="text-decoration:none;cursor:default">Os espaços com horário fixo estão fechados</span>`;
+  $("verAbertos")?.addEventListener("click",()=>{ limpar(); toggle("aberto",$("t-aberto"),true); $("espacos").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
+}
+
+/* linha do tempo */
+$("tl").innerHTML = HIST.map(e=>{
+  const ft = e.foto || (e.reel && REEL.find(r=>r.id===e.reel));
+  const cap = e.foto ? e.foto.cap : ft ? byId(ft.id).s + " hoje" : "";
+  const ev = e.ev && FEST.find(f=>f.n===e.ev);
+  const acts = [e.sp?`<button class="linkbtn" type="button" data-open="${e.sp}">Ver ${esc(byId(e.sp).s)}</button>`:"", ev?`<a class="linkbtn" href="#ev-${FEST.indexOf(ev)}">${esc(ev.n)} na agenda</a>`:""].join("");
+  return `<li><span class="ya">${esc(e.ano)}</span><div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p>${acts?`<div class="acts">${acts}</div>`:""}</div>${ft?`<figure><img src="${foto(ft.file,640)}" srcset="${foto(ft.file,480)} 480w, ${foto(ft.file,800)} 800w" sizes="(max-width:600px) 92vw, 320px" alt="${esc(cap)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><figcaption>${esc(cap)}. ${creditoHTML(ft)}</figcaption></figure>`:""}</li>`;
+}).join("");
+
 /* créditos das fotos */
-$("photos").innerHTML = REEL.map(r=>`<li>${esc(byId(r.id).s)}: ${creditoHTML(r)}</li>`).join("");
+$("photos").innerHTML = REEL.map(r=>`<li>${esc(byId(r.id).s)}: ${creditoHTML(r)}</li>`).join("") + HIST.filter(e=>e.foto).map(e=>`<li>${esc(e.foto.cap)}: ${creditoHTML(e.foto)}</li>`).join("");
 
 /* ficha */
 const dlg = $("ficha");
 let ultimoFoco = null;
 function abrir(id, atualizarHash=true){
   const p = byId(id); if(!p) return;
-  const r = REEL.find(x=>x.id===id), s = ST[p.st];
+  const r = REEL.find(x=>x.id===id), s = ST[p.st], sit = situacao(p);
   ultimoFoco = document.activeElement;
   $("f-img").style.setProperty("--tint", CATS[p.cat].tint);
   $("f-img").querySelector("img")?.remove();
@@ -488,7 +630,7 @@ function abrir(id, atualizarHash=true){
   $("f-kind").innerHTML = `<span class="meta" style="color:${CATS[p.cat].cor}">${esc(CATS[p.cat].nome)}</span><span class="meta">${esc(REG[p.reg])}</span><span class="badge ${s[1]}">${s[0]}</span>`;
   $("f-title").textContent = p.nome;
   $("f-txt").textContent = p.txt;
-  $("f-dl").innerHTML = `<dt>Endereço</dt><dd>${esc(p.end)}</dd>${p.tel?`<dt>Telefone</dt><dd><a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a></dd>`:""}${p.cap?`<dt>Capacidade</dt><dd>${fmt(p.cap)} lugares</dd>`:""}`;
+  $("f-dl").innerHTML = `<dt>Endereço</dt><dd>${esc(p.end)}</dd>${p.tel?`<dt>Telefone</dt><dd><a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a></dd>`:""}${p.cap?`<dt>Capacidade</dt><dd>${fmt(p.cap)} lugares</dd>`:""}<dt>Horário</dt><dd>${esc(horarioTxt(p))}${sit?`<br><span class="${sit.aberto?"okn":"offn"}">${sit.aberto?'<i class="dot"></i>':""}${esc(sit.txt)}</span>`:""}</dd>${p.grat?`<dt>Entrada</dt><dd>${esc(p.grat)}</dd>`:""}<dt>Acessibilidade</dt><dd>Ainda não verificada pelo guia. Antes de ir, pergunte ${p.tel?`pelo <a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a> `:""}se há rampa ou elevador, banheiro adaptado, lugar reservado e Libras ou audiodescrição.</dd>`;
   $("f-go").href = rota(p);
   $("f-go").setAttribute("aria-label", "Como chegar: " + p.nome + " (abre o Google Maps)");
   $("f-credit").innerHTML = r ? creditoHTML(r) : "";
