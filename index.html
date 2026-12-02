@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa Cultural de Londrina</title>
+<meta name="description" content="Guia interativo dos teatros, museus, bibliotecas e espaços culturais de Londrina-PR, com endereços, capacidade e roteiro a pé pelo centro histórico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: guia de bolso da cidade, claro e útil, com orgulho local
+   IDEA o mapa turístico dobrável de Londrina, nas cores do letreiro do Ouro Verde (folha e fruto do café)
+   PICTURE mapa esquemático das regiões da cidade, com o Lago Igapó, e pinos coloridos por tipo de espaço
+   COLOUR verde-café dominante, vermelho-cereja como acento, branco papel, ocre e azul nas categorias
+   TYPE Archivo 800 (sinalização) + Archivo
+   LAYOUT faixa verde com título; mapa grande à esquerda e lista à direita; no celular: título, mapa, filtros, lista */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1a12);
+--ink:light-dark(#13261a,#e8f1ea);
+--soft:light-dark(#4f6656,#a7bdae);
+--line:light-dark(#d9e6dc,#24402e);
+--panel:light-dark(#f2f7f3,#12261a);
+--green:light-dark(#2f6d43,#7cc995);
+--greenBand:#1f4d30;
+--red:light-dark(#b8322a,#ff7a6e);
+--land:light-dark(#eef5ef,#16301f);
+--zone:light-dark(#dfece2,#1d3a27);
+--centro:light-dark(#f8e9d7,#3a2a1a);
+--water:light-dark(#9fd0e6,#1f4f66);
+--road:light-dark(#ffffff,#2d4a37);
+--roadEdge:light-dark(#cfdcd2,#0e2016);
+--waterEdge:light-dark(#7fb9d3,#163b4d);
+--tree:light-dark(#b9d8bf,#24503a);
+--quadra:light-dark(#f1dcc2,#4a3622);
+--quadraZ:light-dark(#e3eee5,#1b3524);
+--c-teatro:#c0392b;--c-museu:#2f6d43;--c-biblio:#c98a00;--c-cine:#2b4c9b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:800}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--greenBand);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.top p{color:#d6eadb;font-size:17px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px}
+.stats b{display:block;font-size:30px;line-height:1;color:#fff}
+.stats span{font-size:14px;color:#cfe3d4}
+.berry{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e0453a;margin-right:8px;vertical-align:1px}
+.app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start;padding-top:24px}
+.mapbox{position:sticky;top:12px;background:var(--land);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.maphead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:var(--bg);font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.mapbtns{display:flex;flex-wrap:wrap;gap:8px}
+.lbl{font-size:13px;font-weight:800;fill:var(--ink);pointer-events:none}
+.lm{font-size:12px;font-weight:600;fill:var(--soft);pointer-events:none}
+.cnt{cursor:pointer}
+.cnt text{font-size:13px;font-weight:800;fill:#fff;stroke:none}
+.fest{background:var(--bg)}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.year>span{font-size:13px;font-weight:800;color:var(--soft);text-align:center;padding:8px 0;border-right:1px solid var(--line);background:var(--panel)}
+.year>span:nth-child(12){border-right:0}
+.frow{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--line);min-height:64px;align-items:center}
+.fbar{border-radius:10px;padding:8px 12px;color:#fff;margin:6px 4px;min-width:0}
+.fbar b{display:block;font-size:15px;line-height:1.2}
+.fbar span{font-size:13px;opacity:.95}
+.fdesc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.fdesc div{border-left:5px solid var(--line);padding:4px 0 4px 12px;font-size:15px}
+.fdesc b{display:block}
+@media(max-width:720px){.year>span{font-size:11px}.frow{grid-template-columns:minmax(0,1fr)}.fbar{grid-column:1/-1 !important}}
+.mapnote{font-size:13px;color:var(--soft);padding:8px 16px;background:var(--bg);border-top:1px solid var(--line);margin:0;max-width:none}
+.pin{cursor:pointer}
+.pin>path{transition:opacity .15s}
+.pin:hover>path{opacity:.85}
+.pin.dim{opacity:.15}
+.pin:focus{outline:none}
+.pin:focus-visible circle.ring{stroke:var(--red);stroke-width:3}
+svg text{paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.zl{font-size:15px;font-weight:800;fill:var(--soft);letter-spacing:.02em}
+.rl{font-size:13px;font-weight:600;fill:var(--soft)}
+.side{display:grid;gap:12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
+.chip small{color:var(--soft);font-weight:600}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+select{width:auto}
+input:focus-visible,select:focus-visible,.chip:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.detail{background:var(--panel);border:2px solid var(--green);border-radius:16px;padding:16px 18px}
+.detail .kind{font-size:14px;font-weight:800}
+.detail h3{font-size:22px;margin:4px 0 8px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:8px 0 10px}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0;font-weight:600}
+.badge{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;margin:0 6px 6px 0}
+.b-closed{background:#fde2df;color:#8a1f17}
+.b-book{background:#fff1cc;color:#6b4a00}
+.b-open{background:#dcefe2;color:#1f4d30}
+.list{display:grid;gap:8px;max-height:560px;overflow:auto;padding-right:4px}
+.card{display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px 12px;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+.card:hover{border-color:var(--green)}
+.card.sel{border-color:var(--ink);background:var(--panel)}
+.card i{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.card b{font-size:16px}
+.card span{grid-column:2;font-size:14px;color:var(--soft)}
+.empty{color:var(--soft);padding:10px 2px}
+.route{background:var(--panel)}
+.route .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 48px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps em{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}
+.steps b{display:block}
+.steps span{font-size:15px;color:var(--soft)}
+footer{background:var(--greenBand);color:#e6f1e9;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 40px}
+footer a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+footer h3{color:#fff;margin-bottom:6px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.mapbox{position:static}.list{max-height:none}}
+@media(max-width:720px){.top .wrap,.route .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pin>path{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>Mapa Cultural de Londrina</h1>
+</div>
+<div>
+<p><span class="berry"></span>Teatros, museus, bibliotecas e espaços culturais da cidade num só lugar, com endereço, capacidade e como chegar.</p>
+<div class="stats" id="stats"></div>
+</div>
+</div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="wrap app">
+<section class="mapbox" aria-label="Mapa">
+<div class="maphead">
+<div class="legend" id="legend"></div>
+<div class="mapbtns">
+<button class="btn ghost" id="btnZoom" type="button" aria-pressed="false">Ampliar o Centro</button>
+<button class="btn ghost" id="btnRoute" type="button" aria-pressed="false">Roteiro a pé</button>
+</div>
+</div>
+<svg id="map" viewBox="0 0 1000 680" role="img" aria-label="Mapa esquemático de Londrina por regiões, com os espaços culturais marcados"></svg>
+<p class="mapnote">Mapa esquemático por região: as posições são aproximadas. Use “Como chegar” para ver a rota exata.</p>
+</section>
+
+<section class="side" aria-label="Espaços culturais">
+<div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
+<div class="search">
+<label class="sr" for="q">Buscar espaço</label>
+<input id="q" type="search" placeholder="Buscar por nome ou endereço">
+<label class="sr" for="reg">Região</label>
+<select id="reg"><option value="">Todas as regiões</option></select>
+</div>
+<article class="detail" id="detail" aria-live="polite"></article>
+<div class="list" id="list"></div>
+</section>
+</div>
+</main>
+
+<section class="band route" id="roteiro">
+<div class="wrap">
+<div>
+<h2>Roteiro a pé: arquitetura e memória no Centro</h2>
+<p>Cinco paradas para conhecer prédios que contam a história de Londrina, da ferrovia ao modernismo. Dá para fazer em uma manhã.</p>
+<p class="mapnote" style="padding:0;background:none;border:0">Confira o funcionamento de cada espaço antes de sair: alguns estão em reforma.</p>
+</div>
+<ol class="steps" id="steps"></ol>
+</div>
+</section>
+
+<section class="band fest" id="agenda">
+<div class="wrap">
+<h2>O ano cultural de Londrina</h2>
+<p>Os grandes festivais ocupam teatros, praças e bares da cidade ao longo do ano. Datas da edição de 2026; confira a programação de cada edição nos canais oficiais.</p>
+<div class="year" id="year"></div>
+<div class="fdesc" id="fdesc"></div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<div>
+<h3>Sobre este mapa</h3>
+<p>Projeto de Extensão I do curso de Engenharia de Software (Programa de Ação e Difusão Cultural). O objetivo é facilitar o acesso da população aos equipamentos culturais de Londrina.</p>
+</div>
+<div>
+<h3>Fontes dos dados</h3>
+<p>Prefeitura de Londrina: Perfil de Londrina 2026 (teatros, museus e bibliotecas, dados de 2025) e Inventário do Patrimônio Histórico-Cultural. Informações sujeitas a mudança.</p>
+<p><a href="https://portal.londrina.pr.gov.br/" target="_blank" rel="noopener">portal.londrina.pr.gov.br</a></p>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const CATS = {
+  teatro:{nome:"Teatros e palcos", cor:"var(--c-teatro)"},
+  museu:{nome:"Museus e memória", cor:"var(--c-museu)"},
+  biblio:{nome:"Bibliotecas", cor:"var(--c-biblio)"},
+  cine:{nome:"Cinema e coletivos", cor:"var(--c-cine)"}
+};
+const REG = {centro:"Centro", norte:"Zona Norte", sul:"Zona Sul", leste:"Zona Leste", oeste:"Zona Oeste"};
+/* status: a = aberto, f = fechado temporariamente, g = agendamento, r = verificar funcionamento */
+const L = [
+ {id:"ouro",s:"Ouro Verde",cat:"teatro",reg:"centro",x:500,y:300,nome:"Cine Teatro Universitário Ouro Verde",end:"Rua Maranhão, 85 - Centro",tel:"(43) 3322-6381",cap:726,st:"a",txt:"Inaugurado em 1952 como cinema, com projeto de Vilanova Artigas. Adquirido pela UEL em 1978 e tombado como patrimônio estadual em 1999, foi reconstruído após o incêndio de 2012."},
+ {id:"concha",s:"Concha Acústica",cat:"teatro",reg:"centro",x:565,y:325,nome:"Concha Acústica",end:"Rua Piauí, 130 - Centro",tel:"(43) 3379-7900",cap:500,st:"a",txt:"Palco ao ar livre no coração da cidade, administrado pela CMTU."},
+ {id:"maededeus",s:"Teatro Mãe de Deus",cat:"teatro",reg:"centro",x:425,y:305,nome:"Teatro Mãe de Deus",end:"Av. Rio de Janeiro, 700 - Centro",tel:"(43) 3315-7410",cap:535,st:"a",txt:"Teatro de grande porte no Centro, usado para espetáculos, formaturas e eventos."},
+ {id:"crystal",s:"Crystal Palace",cat:"teatro",reg:"centro",x:545,y:262,nome:"Teatro Crystal Palace",end:"Rua Quintino Bocaiúva, 15 - Centro",tel:"(43) 3315-1515",cap:400,st:"a",txt:"Teatro dentro do Hotel Crystal Palace."},
+ {id:"sesc",s:"SESC Centro",cat:"teatro",reg:"centro",x:615,y:355,nome:"SESC Londrina Centro",end:"Rua Fernando de Noronha, 264 - Centro",tel:"(43) 3305-7800",cap:300,st:"a",txt:"Salão social (300 lugares) e sala de espetáculos (70 lugares)."},
+ {id:"cadeiao",s:"SESC Cadeião",cat:"teatro",reg:"centro",x:600,y:250,nome:"SESC Cadeião Cultural",end:"Rua Sergipe, 52 - Centro",tel:"(43) 3572-7700",cap:60,st:"a",txt:"Centro cultural do SESC com sala de espetáculos."},
+ {id:"aml",s:"AML Cultural",cat:"teatro",reg:"centro",x:668,y:330,nome:"Espaço AML Cultural",end:"Rua Maestro Egídio C. do Amaral, 130 - Centro",tel:"(43) 3066-1313",cap:126,st:"a",txt:"Espaço cultural com auditório para apresentações."},
+ {id:"casacultura",s:"Casa de Cultura UEL",cat:"teatro",reg:"centro",x:365,y:290,nome:"Casa de Cultura UEL: Barracão Vermelho",end:"Av. Celso Garcia Cid, 205 - Vila Siam",tel:"(43) 3322-1030",cap:150,st:"a",txt:"Palco principal da Casa de Cultura da Universidade Estadual de Londrina."},
+ {id:"zaqueu",s:"Zaqueu de Melo",cat:"teatro",reg:"centro",x:452,y:352,nome:"Teatro Zaqueu de Melo",end:"Av. Rio de Janeiro, 413 - Centro",tel:"(43) 3337-6238",cap:null,st:"f",txt:"Teatro municipal no mesmo prédio da Biblioteca Pública."},
+ {id:"zerao",s:"Zerão",cat:"teatro",reg:"centro",x:545,y:425,nome:"Zerão (Anfiteatro Rev. Jonas Dias Martins)",end:"Rua Gomes Carneiro, s/nº - Centro (perto do Moringão)",tel:"(43) 3379-7900",cap:6000,st:"a",txt:"O maior palco da cidade: anfiteatro ao ar livre para cerca de 6 mil pessoas."},
+ {id:"lago",s:"Teatro do Lago",cat:"teatro",reg:"sul",x:455,y:528,nome:"Teatro do Lago (Palco Flutuante)",end:"Rua Marcílio Dias, s/nº - margens do Lago Igapó I",tel:"(43) 3379-7900",cap:200,st:"a",txt:"Palco flutuante ao ar livre às margens do Igapó, cartão-postal da cidade."},
+ {id:"marista",s:"Teatro Marista",cat:"teatro",reg:"sul",x:630,y:590,nome:"Teatro Marista",end:"Rua Cristiano Machado, 240 - Jd. Campo Belo",tel:"(43) 3374-3600",cap:911,st:"a",txt:"Maior teatro fechado da lista, com 911 lugares."},
+ {id:"museuhist",s:"Museu Histórico",cat:"museu",reg:"centro",x:565,y:228,nome:"Museu Histórico de Londrina Padre Carlos Weiss",end:"Rua Benjamin Constant, 900 - Centro",tel:"(43) 3323-0082",cap:null,st:"r",txt:"Desde 1986 no prédio da antiga Estação Ferroviária, mantido pela UEL. Guarda cerca de 1,3 milhão de itens sobre a memória da cidade."},
+ {id:"museuarte",s:"Museu de Arte",cat:"museu",reg:"centro",x:505,y:248,nome:"Museu de Arte de Londrina",end:"Rua Sergipe, 640 - Centro",tel:"(43) 3337-6238",cap:null,st:"f",txt:"Ocupa a antiga Estação Rodoviária (1948-1952), um marco da arquitetura moderna da cidade."},
+ {id:"capelas",s:"Capelas Mãe de Deus",cat:"museu",reg:"centro",x:440,y:262,nome:"Capelas e Salas Históricas do Colégio Mãe de Deus",end:"Rua Goiás, 830 - Centro",tel:"(43) 3878-6800",cap:null,st:"g",txt:"Visitação de segunda a sexta, 8h-12h e 14h-18h, com agendamento."},
+ {id:"madre",s:"Casa da Memória",cat:"museu",reg:"sul",x:375,y:612,nome:"Casa da Memória Madre Leônia",end:"Rotatória Rodolfo Massaro, 300 - Jd. Cláudia",tel:"(43) 3339-0808",cap:null,st:"a",txt:"Segunda a sexta, 9h30-11h30 e 14h30-17h30; fins de semana com agendamento."},
+ {id:"rural",s:"Museu Sociedade Rural",cat:"museu",reg:"oeste",x:185,y:255,nome:"Museu da Sociedade Rural do Paraná",end:"Av. Tiradentes, 6275 - Pq. Gov. Ney Braga",tel:"(43) 3378-2053",cap:null,st:"g",txt:"A história agrícola do Norte do Paraná. Segunda a sexta, com agendamento."},
+ {id:"mct",s:"Museu de Ciência UEL",cat:"museu",reg:"oeste",x:205,y:470,nome:"Museu de Ciência e Tecnologia e Observatório da UEL",end:"Rod. Celso Garcia Cid, km 380 - Campus UEL",tel:"(43) 3371-4805",cap:null,st:"g",txt:"Ciência e astronomia no campus da UEL. Segunda a sexta, com agendamento."},
+ {id:"lec",s:"Memorial do LEC",cat:"museu",reg:"leste",x:790,y:265,nome:"Memorial do Londrina Esporte Clube",end:"Av. Jorge Casoni, 1900 - Vila Casoni",tel:"(43) 3322-9756",cap:null,st:"a",txt:"A memória do futebol londrinense. Segunda a sexta 8h-12h e 14h-18h; sábado 8h-12h."},
+ {id:"biblio",s:"Biblioteca Pública",cat:"biblio",reg:"centro",x:470,y:335,nome:"Biblioteca Pública Municipal Pedro Viriato Parigot de Souza",end:"Av. Rio de Janeiro, 413 - Centro",tel:"(43) 3371-6500",cap:null,st:"a",txt:"Principal biblioteca da cidade, no prédio do antigo Fórum de Londrina."},
+ {id:"luppi",s:"Biblioteca Lupércio Luppi",cat:"biblio",reg:"norte",x:520,y:110,nome:"Biblioteca Lupércio Luppi (Centro Cultural Região Norte)",end:"Av. Saul Elkind, 790 - Conj. Aquiles Stenghel",tel:null,cap:null,st:"a",txt:"Empréstimo de livros e atividades culturais na Zona Norte."},
+ {id:"villarica",s:"Espaço Villa Rica",cat:"cine",reg:"centro",x:590,y:292,nome:"Espaço Villa Rica",end:"Rua Piauí, 211 - Centro",tel:null,cap:null,st:"a",txt:"Antigo Cine Vila Rica (1968), hoje recebe mostras como o Festival Kinoarte de Cinema."},
+ {id:"marl",s:"Canto do MARL",cat:"cine",reg:"centro",x:390,y:365,nome:"Canto do MARL",end:"Av. Duque de Caxias, 3241 - Centro",tel:null,cap:null,st:"r",txt:"Espaço do Movimento dos Artistas de Rua de Londrina, reconhecido no inventário do patrimônio cultural."}
+];
+const ROTEIRO = [
+ ["museuhist","Comece pela antiga Estação Ferroviária, onde funciona o Museu Histórico."],
+ ["museuarte","Siga para a antiga Estação Rodoviária, hoje Museu de Arte."],
+ ["ouro","Veja a fachada curva do Ouro Verde, obra de Vilanova Artigas."],
+ ["biblio","Conheça a Biblioteca Pública, no prédio do antigo Fórum."],
+ ["concha","Termine na Concha Acústica, palco ao ar livre do Centro."]
+];
+const ST = {a:["Aberto ao público","b-open"], f:["Fechado temporariamente","b-closed"], g:["Visita com agendamento","b-book"], r:["Verifique o funcionamento","b-book"]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n.toLocaleString("pt-BR");
+const gmaps = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.nome + ", " + p.end + ", Londrina - PR");
+const state = {cats:new Set(Object.keys(CATS)), q:"", reg:"", sel:"ouro", route:false};
+
+/* números do topo */
+{
+  const n = c => L.filter(p=>p.cat===c).length;
+  const lugares = L.reduce((t,p)=>t+(p.cap||0),0);
+  $("stats").innerHTML = [[L.length,"espaços no mapa"],[n("teatro"),"teatros e palcos"],[n("museu"),"museus"],[fmt(lugares),"lugares em plateias"]]
+    .map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+  $("legend").innerHTML = Object.entries(CATS).map(([k,c])=>`<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join("");
+  $("reg").innerHTML += Object.entries(REG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+}
+
+/* mapa base */
+const VB_FULL=[0,0,1000,680], VB_CENTRO=[330,175,380,285];
+let zoom=false;
+const quadras = (()=>{let s="";for(let x=330;x<720;x+=26)for(let y=180;y<470;y+=22){const dx=(x-520)/205,dy=(y-320)/150;if(dx*dx+dy*dy<.92)s+=`<rect x="${x+2}" y="${y+2}" width="21" height="17" rx="2" fill="var(--quadra)"/>`;}return s;})();
+const base = `
+<defs>
+<pattern id="pq" width="22" height="22" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="15" height="15" rx="2" fill="var(--quadraZ)"/></pattern>
+</defs>
+<rect width="1000" height="680" fill="var(--land)"/>
+<path d="M250 40 Q520 10 800 50 L790 200 Q640 170 520 185 Q390 175 300 205 Z" fill="url(#pq)"/>
+<path d="M40 190 L300 205 Q320 330 300 470 L60 520 Q20 360 40 190 Z" fill="url(#pq)"/>
+<path d="M720 195 L960 175 Q985 330 950 480 L720 470 Q745 330 720 195 Z" fill="url(#pq)"/>
+<path d="M300 480 Q520 470 720 485 L820 650 L240 655 Z" fill="url(#pq)"/>
+<ellipse cx="520" cy="320" rx="205" ry="150" fill="var(--centro)"/>
+${quadras}
+<path d="M0 120 Q300 150 520 150 Q760 150 1000 110" fill="none" stroke="var(--roadEdge)" stroke-width="16" stroke-linecap="round"/>
+<path d="M0 120 Q300 150 520 150 Q760 150 1000 110" fill="none" stroke="var(--road)" stroke-width="11" stroke-linecap="round"/>
+<path d="M520 470 Q420 470 330 500 Q250 520 120 640" fill="none" stroke="var(--roadEdge)" stroke-width="14" stroke-linecap="round"/>
+<path d="M520 470 Q420 470 330 500 Q250 520 120 640" fill="none" stroke="var(--road)" stroke-width="9" stroke-linecap="round"/>
+<path d="M330 320 H710 M520 170 V470" fill="none" stroke="var(--road)" stroke-width="7" opacity=".9"/>
+<path d="M300 515 C360 495 400 545 470 520 C540 495 560 540 640 525 C700 515 740 545 800 528 C830 520 850 535 870 548" fill="none" stroke="var(--waterEdge)" stroke-width="28" stroke-linecap="round"/>
+<path d="M300 515 C360 495 400 545 470 520 C540 495 560 540 640 525 C700 515 740 545 800 528 C830 520 850 535 870 548" fill="none" stroke="var(--water)" stroke-width="20" stroke-linecap="round"/>
+<g fill="var(--tree)">${[[250,560],[270,575],[860,580],[880,565],[150,380],[170,395],[880,300],[700,600],[330,440]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/><circle cx="${x+10}" cy="${y+4}" r="7"/>`).join("")}</g>
+<g class="lmk">
+<path d="M517 372 l8 -14 l8 14 Z M519 372 h12 v10 h-12 Z" fill="var(--soft)"/><text class="lm" x="525" y="396" text-anchor="middle">Catedral</text>
+<ellipse cx="590" cy="440" rx="14" ry="9" fill="none" stroke="var(--soft)" stroke-width="3"/><text class="lm" x="590" y="462" text-anchor="middle">Moringão</text>
+<rect x="150" y="490" width="34" height="20" rx="3" fill="none" stroke="var(--soft)" stroke-width="3"/><text class="lm" x="167" y="528" text-anchor="middle">Campus UEL</text>
+<rect x="150" y="272" width="70" height="26" rx="13" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="5 4"/><text class="lm" x="185" y="316" text-anchor="middle">Parque Ney Braga</text>
+<path d="M820 420 l26 -6 l-6 -8 l4 -2 l12 8 l10 -2 a3 3 0 0 1 0 6 l-10 2 l-6 14 l-4 1 l2 -12 l-24 4 Z" fill="var(--soft)"/><text class="lm" x="842" y="452" text-anchor="middle">Aeroporto</text>
+</g>
+<text class="rl" x="40" y="108">BR-369</text>
+<text class="rl" x="120" y="610" transform="rotate(-38 120 610)">PR-445 · rumo à UEL</text>
+<text class="rl" x="690" y="572">Lago Igapó</text>
+<text class="zl" x="520" y="76" text-anchor="middle">ZONA NORTE</text>
+<text class="zl" x="90" y="225">ZONA OESTE</text>
+<text class="zl" x="860" y="215" text-anchor="middle">ZONA LESTE</text>
+<text class="zl" x="520" y="642" text-anchor="middle">ZONA SUL</text>
+<text class="zl" x="690" y="200">CENTRO</text>
+<g id="routeLayer"></g><g id="pins"></g><g id="labels"></g>
+<g id="nort" transform="translate(950 60)"><circle r="20" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><path d="M0 -13 L7 6 L0 2 L-7 6 Z" fill="var(--red)"/><text y="17" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)" stroke="none">N</text></g>`;
+$("map").innerHTML = base;
+const ICON = {
+  teatro:'<path d="M-5 -4 q5 -3 10 0 v4 q0 6 -5 6 q-5 0 -5 -6 Z" fill="#fff"/><circle cx="-2" cy="-1" r="1" fill="CLR"/><circle cx="2" cy="-1" r="1" fill="CLR"/><path d="M-2 2 q2 2 4 0" stroke="CLR" stroke-width="1.2" fill="none"/>',
+  museu:'<path d="M-6 -3 L0 -7 L6 -3 Z M-5 -2 h2 v6 h-2 Z M-1 -2 h2 v6 h-2 Z M3 -2 h2 v6 h-2 Z M-6 4.5 h12 v2 h-12 Z" fill="#fff"/>',
+  biblio:'<path d="M-6 -5 q3 -1 6 1 v10 q-3 -2 -6 -1 Z M6 -5 q-3 -1 -6 1 v10 q3 -2 6 -1 Z" fill="#fff"/>',
+  cine:'<rect x="-6" y="-5" width="12" height="10" rx="1.5" fill="#fff"/><path d="M-6 -2 h12 M-6 2 h12" stroke="CLR" stroke-width="1.2"/><path d="M-2 -4.5 v9 M2 -4.5 v9" stroke="CLR" stroke-width="1"/>'
+};
+const CORHEX={teatro:"#c0392b",museu:"#2f6d43",biblio:"#c98a00",cine:"#2b4c9b"};
+function setVB(to){
+  const el=$("map"), from=el.viewBox.baseVal, f=[from.x,from.y,from.width,from.height];
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){el.setAttribute("viewBox",to.join(" "));desenharPins();return;}
+  const t0=performance.now(), D=450;
+  const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;el.setAttribute("viewBox",f.map((v,i)=>v+(to[i]-v)*e).join(" "));if(k<1)requestAnimationFrame(step);else desenharPins();};
+  requestAnimationFrame(step);
+}
+function visiveis(){
+  const q = state.q.trim().toLowerCase();
+  return L.filter(p=>state.cats.has(p.cat) && (!state.reg || p.reg===state.reg) && (!q || (p.nome+" "+p.end).toLowerCase().includes(q)));
+}
+function desenharPins(){
+  const vis = new Set(visiveis().map(p=>p.id));
+  const naRota = new Set(ROTEIRO.map(r=>r[0]));
+  const k = zoom ? .55 : 1;
+  $("pins").innerHTML = L.map(p=>{
+    const dim = state.route ? !naRota.has(p.id) : !vis.has(p.id);
+    const n = state.route ? ROTEIRO.findIndex(r=>r[0]===p.id)+1 : 0;
+    const sel = p.id===state.sel;
+    return `<g class="pin${dim?" dim":""}${sel?" sel":""}" data-id="${p.id}" tabindex="${dim?-1:0}" role="button" aria-label="${esc(p.nome)}" transform="translate(${p.x} ${p.y}) scale(${k})">
+<circle class="ring" r="18" fill="none"/>
+<path d="M0 18 L-7 7 A13 13 0 1 1 7 7 Z" transform="translate(0 -6)" fill="${CORHEX[p.cat]}" stroke="var(--bg)" stroke-width="${sel?3.5:2.5}"/>
+<g transform="translate(0 -9)">${ICON[p.cat].replaceAll("CLR",CORHEX[p.cat])}</g>
+${sel?`<circle r="22" cy="-9" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`:""}
+${n?`<g transform="translate(14 -26)"><circle r="10" fill="var(--red)"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" stroke="none">${n}</text></g>`:""}</g>`;
+  }).join("");
+  /* nomes: no zoom mostra os do Centro; no geral mostra os de fora do Centro e o selecionado */
+  $("labels").innerHTML = L.filter(p=>{
+    const dim = state.route ? !naRota.has(p.id) : !vis.has(p.id);
+    if(dim) return false;
+    return zoom ? p.reg==="centro" : (p.reg!=="centro" || p.id===state.sel);
+  }).map(p=>{
+    const fs = zoom?7:13, dx = zoom?8:14, left = zoom && p.x>600;
+    return `<text class="lbl" x="${p.x+(left?-dx:dx)}" y="${p.y-(zoom?3:5)}" text-anchor="${left?"end":"start"}" style="font-size:${fs}px;stroke-width:${zoom?2.5:4}px">${esc(p.s)}</text>`;
+  }).join("");
+  $("routeLayer").innerHTML = state.route ? `<polyline points="${ROTEIRO.map(r=>{const p=L.find(x=>x.id===r[0]);return p.x+","+p.y;}).join(" ")}" fill="none" stroke="var(--red)" stroke-width="${zoom?2.5:4}" stroke-dasharray="${zoom?"1 5":"2 9"}" stroke-linecap="round"/>` : "";
+  document.querySelectorAll("#map .zl,#map .rl,#map .lmk text").forEach(t=>t.style.display = zoom && !t.closest(".lmk") ? "none" : "");
+  document.querySelectorAll("#map .lmk text").forEach(t=>t.style.fontSize = zoom?"7px":"");
+  $("nort").style.display = zoom?"none":"";
+}
+function desenharFiltros(){
+  $("filters").innerHTML = Object.entries(CATS).map(([k,c])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${state.cats.has(k)}"><i style="background:${c.cor}"></i>${c.nome} <small>${L.filter(p=>p.cat===k).length}</small></button>`).join("");
+}
+function desenharLista(){
+  const v = visiveis();
+  $("list").innerHTML = v.length ? v.map(p=>`<button type="button" class="card${p.id===state.sel?" sel":""}" data-id="${p.id}"><i style="background:${CATS[p.cat].cor}"></i><b>${esc(p.nome)}</b><span>${esc(p.end)}</span></button>`).join("")
+    : `<p class="empty">Nenhum espaço encontrado com esses filtros.</p>`;
+}
+function desenharDetalhe(){
+  const p = L.find(x=>x.id===state.sel);
+  if(!p){$("detail").innerHTML = `<p class="empty">Toque em um ponto do mapa ou da lista.</p>`; return;}
+  const s = ST[p.st];
+  $("detail").innerHTML = `<div class="kind" style="color:${CATS[p.cat].cor}">${CATS[p.cat].nome} · ${REG[p.reg]}</div>
+<h3>${esc(p.nome)}</h3>
+<span class="badge ${s[1]}">${s[0]}</span>
+<p>${esc(p.txt)}</p>
+<dl class="facts"><dt>Endereço</dt><dd>${esc(p.end)}</dd>${p.tel?`<dt>Telefone</dt><dd>${esc(p.tel)}</dd>`:""}${p.cap?`<dt>Capacidade</dt><dd>${fmt(p.cap)} lugares</dd>`:""}</dl>
+<a class="btn" href="${gmaps(p)}" target="_blank" rel="noopener">Como chegar</a>`;
+}
+function tudo(){desenharPins();desenharFiltros();desenharLista();desenharDetalhe();}
+function selecionar(id){state.sel=id;desenharPins();desenharLista();desenharDetalhe();}
+
+$("map").addEventListener("click",e=>{const g=e.target.closest(".pin");if(g&&!g.classList.contains("dim"))selecionar(g.dataset.id);});
+$("map").addEventListener("keydown",e=>{const g=e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();selecionar(g.dataset.id);}});
+$("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)selecionar(c.dataset.id);});
+$("filters").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  const k=b.dataset.cat;
+  if(state.cats.has(k)&&state.cats.size>1) state.cats.delete(k); else state.cats.add(k);
+  state.route=false; $("btnRoute").setAttribute("aria-pressed","false"); tudo();
+});
+$("q").addEventListener("input",e=>{state.q=e.target.value;state.route=false;$("btnRoute").setAttribute("aria-pressed","false");desenharPins();desenharLista();});
+$("reg").addEventListener("change",e=>{state.reg=e.target.value;state.route=false;$("btnRoute").setAttribute("aria-pressed","false");desenharPins();desenharLista();});
+$("btnZoom").addEventListener("click",()=>{
+  zoom=!zoom;
+  $("btnZoom").setAttribute("aria-pressed",String(zoom));
+  $("btnZoom").textContent = zoom ? "Ver a cidade toda" : "Ampliar o Centro";
+  setVB(zoom?VB_CENTRO:VB_FULL);
+  desenharPins();
+});
+$("btnRoute").addEventListener("click",()=>{
+  state.route=!state.route;
+  $("btnRoute").setAttribute("aria-pressed",String(state.route));
+  if(state.route){state.sel=ROTEIRO[0][0]; if(!zoom) $("btnZoom").click();}
+  tudo();
+});
+
+/* roteiro */
+$("steps").innerHTML = ROTEIRO.map((r,i)=>{const p=L.find(x=>x.id===r[0]);return `<li><em>${i+1}</em><div><b>${esc(p.nome)}</b><span>${esc(r[1])} ${esc(p.end)}.</span></div></li>`;}).join("");
+
+/* festivais */
+{
+  const F = [
+    {n:"FILO",d:"12 a 28 de junho",m:[6,6],c:"#c0392b",t:"Festival Internacional de Londrina: teatro, dança e circo, com mais de 50 atrações nacionais e internacionais e parte gratuita."},
+    {n:"FIML",d:"10 a 19 de julho",m:[7,7],c:"#2b4c9b",t:"Festival Internacional de Música de Londrina, na 46ª edição: concertos em teatros e no circuito de bares da cidade."},
+    {n:"Londrina Matsuri",d:"4 a 7 de setembro",m:[9,9],c:"#c98a00",t:"Festival da Primavera, 22ª edição: a cultura japonesa e asiática, com o tradicional Bon Odori."},
+    {n:"Festival Kinoarte",d:"30 out. a 8 nov.",m:[10,11],c:"#2f6d43",t:"Festival Kinoarte de Cinema, de curtas-metragens, com sessões no Espaço Villa Rica."}
+  ];
+  const meses=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  $("year").innerHTML = meses.map(m=>`<span>${m}</span>`).join("") + F.map(f=>`<div class="frow"><div class="fbar" style="grid-column:${f.m[0]}/${f.m[1]+1};background:${f.c}"><b>${esc(f.n)}</b><span>${esc(f.d)}</span></div></div>`).join("");
+  $("fdesc").innerHTML = F.map(f=>`<div style="border-color:${f.c}"><b>${esc(f.n)}</b>${esc(f.t)}</div>`).join("");
+}
+
+tudo();
+}
+</script>
+</body>
+</html>
