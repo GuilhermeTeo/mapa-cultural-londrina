@@ -4,262 +4,298 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa Cultural de Londrina</title>
-<meta name="description" content="Guia gratuito dos teatros, museus, bibliotecas e espaços culturais de Londrina-PR: mapa com endereço, capacidade, como chegar, roteiro a pé pelo Centro histórico e agenda dos festivais.">
-<meta name="theme-color" content="#1f4d30">
+<meta name="description" content="Os teatros, museus, bibliotecas e espaços culturais de Londrina-PR em um guia gratuito: história, endereço, capacidade e como chegar.">
+<meta name="theme-color" content="#0c0b0a">
 <link rel="canonical" href="https://mapa-cultural-londrina.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Mapa Cultural de Londrina">
 <meta property="og:title" content="Mapa Cultural de Londrina">
-<meta property="og:description" content="Teatros, museus, bibliotecas e espaços culturais de Londrina num só mapa, com rota, roteiro a pé e agenda de festivais.">
+<meta property="og:description" content="Os teatros, museus, bibliotecas e espaços culturais de Londrina em um só lugar, com história, endereço e como chegar.">
 <meta property="og:url" content="https://mapa-cultural-londrina.vercel.app/">
 <meta property="og:image" content="https://mapa-cultural-londrina.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d30'/%3E%3Cpath d='M32 54 L20 37 A16 16 0 1 1 44 37 Z' fill='%23e0453a'/%3E%3Ccircle cx='32' cy='26' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23efe7da'%3EL%3C/text%3E%3Ccircle cx='48' cy='18' r='5' fill='%23e0533f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mapa Cultural de Londrina","url":"https://mapa-cultural-londrina.vercel.app/","inLanguage":"pt-BR","description":"Guia dos espaços culturais de Londrina-PR."}</script>
 <style>
-/* VOICE everyday: guia de bolso da cidade, claro e útil, com orgulho local
-   IDEA o mapa turístico de Londrina nas cores do letreiro do Ouro Verde (folha e fruto do café)
-   PICTURE mapa de ruas real com pinos por tipo de espaço; reserva esquemática quando o mapa de ruas não carrega
-   COLOUR verde-café dominante, vermelho-cereja como acento, branco, ocre e azul nas categorias
-   TYPE Archivo 800 (sinalização) + Archivo
-   LAYOUT faixa verde com título; mapa grande à esquerda e lista à direita; no celular: título, mapa, filtros, lista */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1a12);
---ink:light-dark(#13261a,#e8f1ea);
---soft:light-dark(#4f6656,#a7bdae);
---line:light-dark(#d9e6dc,#24402e);
---panel:light-dark(#f2f7f3,#12261a);
---green:light-dark(#2f6d43,#7cc995);
---greenBand:#1f4d30;
---red:light-dark(#b8322a,#ff7a6e);
---land:light-dark(#eef5ef,#16301f)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE  occasion: a cidade como um festival de cinema; noturno, quieto, com orgulho
+   IDEA   o rolo de filme de uma mostra: cada espaço cultural é um quadro, com ficha técnica e créditos
+   PICTURE fotos reais (Wikimedia Commons) em quadros grandes com cantos de tela de cinema
+   COLOUR quase-preto quente, texto creme, vermelho-cereja do letreiro do Ouro Verde só como acento
+   TYPE   Bodoni Moda (títulos e números, itálico para anos) + Archivo (ficha técnica)
+   LAYOUT quadros empilhados em tela cheia, paginação lateral; depois créditos, festivais e sobre */
+:root{color-scheme:dark;
+--bg:#0c0b0a;--bg2:#151311;--line:#2b2724;--ink:#efe7da;--soft:#b9b0a2;--mute:#8f877b;
+--red:#e0533f;--redInk:#ff8f7d;
+--c-teatro:#e0533f;--c-museu:#6fbf8b;--c-biblio:#e3b04b;--c-cine:#8aa6ff;
+--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--sans:Archivo,"Helvetica Neue",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:10px}
-h3{font-size:19px;font-weight:800}
-p{margin:0 0 10px;max-width:68ch}
-a{color:inherit}
-.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--greenBand);color:#fff}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end}
-.top p{color:#d6eadb;font-size:17px;margin:0}
-.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-weight:600}
-.nav a{color:#fff;text-decoration:none;border-bottom:2px solid #e0453a;padding-bottom:2px}
-.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px}
-.stats b{display:block;font-size:30px;line-height:1;color:#fff}
-.stats span{font-size:14px;color:#cfe3d4}
-.berry{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e0453a;margin-right:8px;vertical-align:1px}
-.app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start;padding-top:24px}
-.mapbox{position:sticky;top:12px;background:var(--land);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.maphead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.mapbtns{display:flex;flex-wrap:wrap;gap:8px}
-#map{height:min(620px,72vh);min-height:380px;background:var(--land)}
-#map svg.esq{display:block;width:100%;height:100%}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:var(--bg);font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--green)}
-.btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.mapnote{font-size:13px;color:var(--soft);padding:8px 16px;background:var(--bg);border-top:1px solid var(--line);margin:0;max-width:none}
-.pinic{background:none;border:0}
-.pinic svg{display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.pinic.sel svg{transform:scale(1.25);transform-origin:50% 100%}
-.pinic.dim{opacity:.18}
-.leaflet-tooltip.tip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:700 12px Archivo,system-ui,sans-serif;padding:2px 6px;box-shadow:none}
-.leaflet-tooltip.tip::before{display:none}
-.nolabels .leaflet-tooltip.tip{display:none}
-.leaflet-container{font-family:Archivo,system-ui,sans-serif}
-.leaflet-control-attribution{font-size:11px}
-.side{display:grid;gap:12px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.chip i{width:10px;height:10px;border-radius:50%}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
-.chip small{color:var(--soft);font-weight:600}
-.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-select{width:auto}
-input:focus-visible,select:focus-visible,.chip:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.detail{background:var(--panel);border:2px solid var(--green);border-radius:16px;padding:16px 18px}
-.detail .kind{font-size:14px;font-weight:800}
-.detail h3{font-size:22px;margin:4px 0 8px}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:8px 0 10px}
-.facts dt{color:var(--soft)}
-.facts dd{margin:0;font-weight:600}
-.badge{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;margin:0 6px 6px 0}
-.b-closed{background:#fde2df;color:#8a1f17}
-.b-book{background:#fff1cc;color:#6b4a00}
-.b-open{background:#dcefe2;color:#1f4d30}
-.list{display:grid;gap:8px;max-height:560px;overflow:auto;padding-right:4px}
-.card{display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px 12px;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
-.card:hover{border-color:var(--green)}
-.card.sel{border-color:var(--ink);background:var(--panel)}
-.card i{width:12px;height:12px;border-radius:50%;margin-top:6px}
-.card b{font-size:16px}
-.card span{grid-column:2;font-size:14px;color:var(--soft)}
-.empty{color:var(--soft);padding:10px 2px}
-.route{background:var(--panel)}
-.route .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 48px;align-items:start}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.steps em{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}
-.steps b{display:block}
-.steps span{font-size:15px;color:var(--soft)}
-.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
-.year>span{font-size:13px;font-weight:800;color:var(--soft);text-align:center;padding:8px 0;border-right:1px solid var(--line);background:var(--panel)}
-.year>span:nth-child(12){border-right:0}
-.frow{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--line);min-height:64px;align-items:center}
-.fbar{border-radius:10px;padding:8px 12px;color:#fff;margin:6px 4px}
-.fbar b{display:block;font-size:15px;line-height:1.2}
-.fbar span{font-size:13px}
-.fdesc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
-.fdesc div{border-left:5px solid var(--line);padding:4px 0 4px 12px;font-size:15px}
-.fdesc b{display:block}
-.about{background:var(--panel);border-top:1px solid var(--line)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:start}
-.ods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
-.ods div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
-.ods b{display:block;color:var(--green);font-size:17px}
-.tech{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.tech li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
-.tech b{display:block}
-footer{background:var(--greenBand);color:#e6f1e9;font-size:14px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 40px}
-footer a{color:#fff;font-weight:600;overflow-wrap:anywhere}
-footer h3{color:#fff;margin-bottom:6px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.mapbox{position:static}.list{max-height:none}#map{height:60vh}}
-@media(max-width:720px){.top .wrap,.route .wrap,.about .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.ods{grid-template-columns:minmax(0,1fr)}.year>span{font-size:11px}.frow{grid-template-columns:minmax(0,1fr)}.fbar{grid-column:1/-1 !important}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#3a3430;border-radius:10px}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--redInk);outline-offset:3px;border-radius:6px}
+.meta{font:600 12.5px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* barra superior */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px);background:#0c0b0ad0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #2b272480}
+.brand{font:500 19px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.brand i{color:var(--redInk);font-style:italic}
+.top nav{display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{text-decoration:none;color:var(--soft);font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 0}
+.top nav a:hover{color:var(--ink)}
+/* abertura */
+.open{min-height:min(92svh,860px);display:grid;align-content:end;padding:120px max(4vw,16px) 56px;position:relative;isolation:isolate}
+.open h1{font-size:clamp(56px,11vw,168px);line-height:.9;text-transform:uppercase;font-weight:500;letter-spacing:-.02em}
+.openrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.openrow p{color:var(--soft);font-size:18px;margin:0}
+.counts{display:flex;gap:12px 36px;flex-wrap:wrap;justify-content:flex-end}
+.counts div{text-align:right}
+.counts b{display:block;font:500 44px/1 var(--serif)}
+.counts span{color:var(--mute)}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--soft);text-decoration:none}
+.cue svg{width:16px;height:16px}
+/* reel */
+.reel{padding:0 max(2.5vw,10px);display:grid;gap:18px}
+.frame{position:relative;height:min(88svh,820px);min-height:560px;border-radius:28px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 70% 30%,var(--tint,#2a2420) 0%,#0e0c0b 70%)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(var(--z,1.04));transition:transform .2s linear;will-change:transform}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0a09e6 0%,#0b0a0999 34%,#0b0a0926 62%,#0b0a0980 100%),linear-gradient(0deg,#0b0a09d9 0%,#0b0a0900 46%)}
+.frame::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 120px 30px #000a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fin{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:clamp(22px,3.4vw,48px)}
+.yr{grid-column:1;font:italic 500 26px/1 var(--serif)}
+.yr small{display:block;margin-top:10px;color:var(--soft);font:600 12.5px/1.5 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+.facts{grid-column:2;grid-row:1/3;justify-self:end;align-self:center;display:grid;gap:26px;text-align:right;list-style:none;margin:0;padding:0}
+.facts li b{display:block;font:500 clamp(30px,3.4vw,46px)/1 var(--serif)}
+.facts li span{display:block;margin-top:6px;color:var(--soft);font:600 12.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.ttl{grid-column:1;grid-row:3;align-self:end}
+.ttl h2{font-size:clamp(48px,8.2vw,124px);line-height:.88;text-transform:uppercase;letter-spacing:-.015em}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:20px 0 0;color:var(--ink)}
+.ficha dt{color:var(--mute)}
+.ficha dd{margin:0}
+.act{grid-column:2;grid-row:3;justify-self:end;align-self:end;display:grid;justify-items:end;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid #efe7da8c;background:#0c0b0a55;color:var(--ink);font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px);transition:background .25s,border-color .25s,color .25s}
+.btn:hover{background:var(--ink);color:#0c0b0a;border-color:var(--ink)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.btn.solid{background:var(--ink);color:#0c0b0a;border-color:var(--ink)}
+.btn.solid:hover{background:var(--redInk);border-color:var(--redInk)}
+.credit{font-size:12.5px;color:var(--soft);max-width:34ch;text-align:right;text-wrap:balance}
+.credit a{color:var(--soft)}
+.badge{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid currentColor}
+.b-a{color:#9fdcb3}.b-f{color:#ffab9c}.b-g,.b-r{color:#f1cd7a}
+/* paginação lateral */
+.pager{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:25;display:grid;justify-items:center;gap:10px;font:500 13px/1 var(--serif);color:var(--mute);opacity:0;transition:opacity .3s;pointer-events:none}
+.pager.on{opacity:1;pointer-events:auto}
+.pager button{width:22px;height:22px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.pager button i{width:5px;height:5px;border-radius:50%;background:#6d665d;transition:transform .2s,background .2s}
+.pager button[aria-current=true] i{background:var(--ink);transform:scale(1.6)}
+/* seções */
+.band{padding:clamp(72px,9vw,128px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:34px}
+.head h2{font-size:clamp(40px,6vw,84px);text-transform:uppercase}
+.head p{color:var(--soft);margin:0;justify-self:end}
+/* créditos (todos os espaços) */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:600 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button i{width:8px;height:8px;border-radius:50%}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0c0b0a;border-color:var(--ink)}
+.search{position:relative;flex:1 1 260px;max-width:420px;margin-left:auto}
+.search input{width:100%;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px var(--sans);caret-color:var(--redInk)}
+.search input::placeholder{color:var(--mute)}
+.status{width:100%;color:var(--mute);font-size:15px;display:flex;gap:14px;align-items:center;min-height:24px}
+.linkbtn{background:none;border:0;color:var(--redInk);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.row{width:100%;display:grid;grid-template-columns:44px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 28px;gap:16px;align-items:center;padding:18px 6px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit;transition:background .2s}
+.row:hover{background:var(--bg2)}
+.row .n{font:500 15px/1 var(--serif);color:var(--mute)}
+.row .nm{font:500 clamp(20px,2.2vw,28px)/1.15 var(--serif)}
+.row .ty{color:var(--soft);display:flex;align-items:center;gap:8px}
+.row .ty i{width:8px;height:8px;border-radius:50%;flex:none}
+.row .rg{color:var(--mute)}
+.row svg{width:18px;height:18px;color:var(--mute)}
+.empty{padding:28px 0;color:var(--soft)}
+/* festivais */
+.fest{background:var(--bg2)}
+.yearbar{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 18px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.months span{padding:12px 0 10px;text-align:center;color:var(--mute);font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-left:1px solid var(--line)}
+.months span:first-child{border-left:0}
+.lane{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin-top:8px}
+.ev{border-radius:12px;padding:14px 14px 12px;margin:0 3px;color:#0c0b0a;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.ev b{font:500 22px/1.05 var(--serif)}
+.ev span{font:600 13px/1.3 var(--sans)}
+.fdesc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
+.fdesc div{border-top:2px solid var(--line);padding-top:12px;color:var(--soft);font-size:15px}
+.fdesc b{display:block;color:var(--ink);font:500 21px/1.2 var(--serif);margin-bottom:4px}
+/* sobre */
+.about .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px}
+.about p{color:var(--soft)}
+.ods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.ods div{padding:16px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:15px}
+.ods div:nth-child(odd){padding-right:20px}
+.ods b{display:block;color:var(--ink);font:500 24px/1 var(--serif);margin-bottom:6px}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:15px}
+.steps b{display:block;color:var(--ink);font:500 21px/1.2 var(--serif);margin-bottom:2px}
+.photos{margin-top:22px;font-size:14px;color:var(--mute)}
+.photos li{margin:4px 0}
+footer{border-top:1px solid var(--line);padding:28px max(4vw,16px) 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+/* ficha (dialog) */
+dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(560px,100%);max-width:100%;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+dialog[open]{animation:slide .35s cubic-bezier(.16,1,.3,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.dimg{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 70% 30%,var(--tint,#2a2420),#0e0c0b 70%);overflow:hidden}
+.dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dimg .x{position:absolute;top:14px;right:14px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid #efe7da80;background:#0c0b0acc;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.x svg{width:18px;height:18px}
+.dbody{padding:28px 30px 40px}
+.dbody .kind{color:var(--soft);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dbody h2{font-size:clamp(34px,5vw,46px);margin-bottom:14px}
+.dbody p{color:var(--soft)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:20px 0 26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dl dt{color:var(--mute)}
+.dl dd{margin:0}
+.dact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toast{color:#9fdcb3;font-size:14px;min-height:20px}
+.dcredit{margin-top:22px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){
+.fin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto}
+.facts{grid-column:1;grid-row:4;justify-self:start;text-align:left;display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:18px;align-self:end}
+.facts li b{font-size:28px}
+.act{grid-column:1;grid-row:3;justify-self:start;justify-items:start;margin-top:18px;order:3}
+.ttl{grid-row:2}
+.credit{text-align:left}
+.head,.openrow,.about .cols{grid-template-columns:minmax(0,1fr)}
+.head p{justify-self:start}
+.counts{justify-content:flex-start}.counts div{text-align:left}
+.fdesc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row{grid-template-columns:34px minmax(0,1fr) 22px}
+.row .ty{grid-column:2;grid-row:2}
+.row .rg{display:none}
+.row svg{grid-column:3;grid-row:1/3}
+.pager{display:none}
+}
+@media(max-width:600px){
+.top nav{display:none}
+.frame{height:auto;min-height:88svh;border-radius:20px}
+.fin{position:relative;min-height:88svh;grid-template-rows:auto 1fr auto auto auto}
+.ttl h2{font-size:clamp(42px,13vw,64px)}
+.months span{font-size:11px;letter-spacing:0}
+.lane{grid-template-columns:minmax(0,1fr);gap:8px}
+.lane .ev{grid-column:1 !important;min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
+.fdesc,.ods{grid-template-columns:minmax(0,1fr)}
+dialog{width:100%;border-left:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none;transform:none}dialog[open]{animation:none}.btn svg{transition:none}}
 </style>
 </head>
 <body>
-<header class="band top">
-<div class="wrap">
-<div>
-<h1>Mapa Cultural de Londrina</h1>
-<nav class="nav" aria-label="Seções"><a href="#mapa">Mapa</a><a href="#roteiro">Roteiro a pé</a><a href="#agenda">Festivais</a><a href="#sobre">Sobre o projeto</a></nav>
-</div>
-<div>
-<p><span class="berry"></span>Teatros, museus, bibliotecas e espaços culturais da cidade num só lugar, com endereço, capacidade e como chegar.</p>
-<div class="stats" id="stats"></div>
-</div>
-</div>
+<header class="top">
+<a class="brand" href="#inicio">Mapa Cultural <i>de</i> Londrina</a>
+<nav aria-label="Seções"><a href="#destaques">Destaques</a><a href="#espacos">Todos os espaços</a><a href="#festivais">Festivais</a><a href="#sobre">Sobre</a></nav>
 </header>
 
-<main class="band" style="padding-top:0" id="mapa">
-<div class="wrap app">
-<section class="mapbox" aria-label="Mapa">
-<div class="maphead">
-<div class="legend" id="legend"></div>
-<div class="mapbtns">
-<button class="btn ghost" id="btnZoom" type="button" aria-pressed="false">Ampliar o Centro</button>
-<button class="btn ghost" id="btnRoute" type="button" aria-pressed="false">Roteiro a pé</button>
-</div>
-</div>
-<div id="map" role="application" aria-label="Mapa de Londrina com os espaços culturais"></div>
-<p class="mapnote" id="mapnote">Toque em um ponto para ver os detalhes. Use “Como chegar” para abrir a rota.</p>
-</section>
-
-<section class="side" aria-label="Espaços culturais">
-<div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
-<div class="search">
-<label class="sr" for="q">Buscar espaço</label>
-<input id="q" type="search" placeholder="Buscar por nome ou endereço">
-<label class="sr" for="reg">Região</label>
-<select id="reg"><option value="">Todas as regiões</option></select>
-</div>
-<article class="detail" id="detail" aria-live="polite"></article>
-<div class="list" id="list"></div>
-</section>
-</div>
-</main>
-
-<section class="band route" id="roteiro">
-<div class="wrap">
+<main>
+<section class="open" id="inicio" aria-labelledby="t-open">
+<h1 id="t-open">Londrina<br>em cartaz</h1>
+<div class="openrow">
 <div>
-<h2>Roteiro a pé: arquitetura e memória no Centro</h2>
-<p>Cinco paradas para conhecer prédios que contam a história de Londrina, da ferrovia ao modernismo. São cerca de 2 km, dá para fazer em uma manhã.</p>
-<p class="mapnote" style="padding:0;background:none;border:0">Confira o funcionamento de cada espaço antes de sair: alguns estão em reforma.</p>
+<p>Teatros, museus, bibliotecas e Vilas Culturais da cidade, um quadro de cada vez. Toque em “Ver informações” para saber endereço, capacidade, situação e como chegar.</p>
+<a class="cue" href="#destaques"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>Começar pelos destaques</a>
 </div>
-<ol class="steps" id="steps"></ol>
+<div class="counts" id="counts"></div>
 </div>
 </section>
 
-<section class="band" id="agenda">
+<section id="destaques" aria-label="Destaques">
+<div class="reel" id="reel"></div>
+</section>
+
+<section class="band" id="espacos" aria-labelledby="t-esp">
 <div class="wrap">
-<h2>O ano cultural de Londrina</h2>
-<p>Os grandes festivais ocupam teatros, praças e bares da cidade ao longo do ano. Datas da edição de 2026; confira a programação de cada edição nos canais oficiais.</p>
-<div class="year" id="year"></div>
+<div class="head"><h2 id="t-esp">Todos os espaços</h2><p>Os créditos completos: cada espaço cultural mapeado, com ficha própria.</p></div>
+<div class="tools">
+<div class="seg" id="seg" role="group" aria-label="Filtrar por tipo"></div>
+<div class="search"><label class="sr" for="q">Buscar espaço</label><input id="q" type="search" placeholder="Buscar por nome, rua ou bairro" autocomplete="off"></div>
+<div class="status" aria-live="polite"><span id="count"></span><button class="linkbtn" id="clear" type="button" hidden>Limpar filtros</button></div>
+</div>
+<ul class="list" id="list"></ul>
+</div>
+</section>
+
+<section class="band fest" id="festivais" aria-labelledby="t-fest">
+<div class="wrap">
+<div class="head"><h2 id="t-fest">Em cartaz o ano todo</h2><p>Os grandes festivais ocupam teatros, praças e bares da cidade. Datas da edição de 2026; confira a programação nos canais oficiais.</p></div>
+<div class="yearbar"><div class="months" id="months"></div><div class="lane" id="lane"></div></div>
 <div class="fdesc" id="fdesc"></div>
 </div>
 </section>
 
-<section class="band about" id="sobre">
+<section class="band about" id="sobre" aria-labelledby="t-sobre">
 <div class="wrap">
+<div class="head"><h2 id="t-sobre">Sobre o projeto</h2><p>Projeto de Extensão I · Engenharia de Software · Programa de Ação e Difusão Cultural.</p></div>
+<div class="cols">
 <div>
-<h2>Sobre o projeto</h2>
-<p>O Mapa Cultural de Londrina nasceu como Projeto de Extensão I do curso de Engenharia de Software, no Programa de Ação e Difusão Cultural. A ideia é simples: as informações sobre os espaços culturais da cidade estão espalhadas em documentos e páginas diferentes, e quase nunca pensadas para o celular. Este site reúne tudo num só lugar, de graça e sem cadastro.</p>
-<p>Os dados vêm de fontes oficiais da Prefeitura de Londrina, e a localização de cada espaço foi conferida no mapa. Encontrou algo desatualizado? O código é aberto e sugestões são bem-vindas no repositório do projeto.</p>
-<h3 style="margin-top:18px">Objetivos de Desenvolvimento Sustentável (ONU)</h3>
+<p>As informações sobre os espaços culturais de Londrina estão espalhadas em documentos e páginas diferentes, e quase nunca pensadas para o celular. Este guia reúne tudo num só lugar, de graça e sem cadastro, para que mais gente conheça e frequente os teatros, museus e bibliotecas da cidade.</p>
+<p>Os dados vêm de fontes oficiais da Prefeitura de Londrina, e a localização de cada espaço foi conferida no mapa. Encontrou algo desatualizado? O código é aberto e sugestões são bem-vindas.</p>
+<h3 class="meta" style="margin-top:26px;color:var(--soft)">Objetivos de Desenvolvimento Sustentável (ONU)</h3>
 <div class="ods">
-<div><b>ODS 11.4</b>Proteger e valorizar o patrimônio cultural da cidade.</div>
-<div><b>ODS 4.7</b>Educação que valoriza a diversidade cultural.</div>
-<div><b>ODS 8.9</b>Turismo que promove a cultura local.</div>
-<div><b>ODS 9.c</b>Ampliar o acesso à tecnologia da informação.</div>
+<div><b>11.4</b>Proteger e valorizar o patrimônio cultural da cidade.</div>
+<div><b>4.7</b>Educação que valoriza a diversidade cultural.</div>
+<div><b>8.9</b>Turismo que promove a cultura local.</div>
+<div><b>9.c</b>Ampliar o acesso à tecnologia da informação.</div>
 </div>
 </div>
 <div>
-<h3>Como foi feito</h3>
-<ul class="tech">
-<li><b>Levantamento de requisitos</b>Quais informações o público precisa para visitar um espaço cultural: onde fica, se está aberto, quantas pessoas cabem e como chegar.</li>
-<li><b>Dados</b>Anuário Perfil de Londrina 2026 e Inventário do Patrimônio Histórico-Cultural, organizados em uma lista de objetos com filtros e busca.</li>
-<li><b>Tecnologia</b>HTML, CSS e JavaScript, com o mapa da biblioteca Leaflet sobre dados do OpenStreetMap. Funciona no celular, sem instalar nada.</li>
-<li><b>Acessibilidade</b>Contraste de cores, navegação por teclado e modo escuro automático.</li>
+<h3 class="meta" style="color:var(--soft);margin-bottom:6px">Como foi feito</h3>
+<ul class="steps">
+<li><b>Requisitos</b>O que o público precisa para visitar um espaço cultural: onde fica, se está aberto, quantas pessoas cabem e como chegar.</li>
+<li><b>Dados</b>Anuário Perfil de Londrina 2026 e Inventário do Patrimônio Histórico-Cultural, organizados em uma lista com filtro e busca.</li>
+<li><b>Tecnologia</b>HTML, CSS e JavaScript, sem servidor. Cada espaço tem um link próprio para compartilhar.</li>
+<li><b>Acessibilidade</b>Contraste AA, navegação por teclado, ficha que fecha com Esc e respeito à opção de reduzir movimento.</li>
 </ul>
-<p style="margin-top:12px"><a class="btn ghost" href="https://github.com/GuilhermeTeo/mapa-cultural-londrina" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+<p style="margin-top:22px"><a class="btn" href="https://github.com/GuilhermeTeo/mapa-cultural-londrina" target="_blank" rel="noopener">Ver o código no GitHub<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a></p>
 </div>
+</div>
+<h3 class="meta" style="margin-top:40px;color:var(--soft)">Créditos das fotos</h3>
+<ul class="photos" id="photos"></ul>
 </div>
 </section>
+</main>
 
-<footer class="band">
-<div class="wrap">
-<div>
-<h3>Mapa Cultural de Londrina</h3>
-<p>Projeto de Extensão I · Engenharia de Software · Programa de Ação e Difusão Cultural.</p>
-</div>
-<div>
-<h3>Fontes dos dados</h3>
-<p>Prefeitura de Londrina: Perfil de Londrina 2026 (teatros, museus e bibliotecas, dados de 2025) e Inventário do Patrimônio Histórico-Cultural. Endereços das Vilas Culturais conforme o Google Maps. Mapa © OpenStreetMap e CARTO. Informações sujeitas a mudança.</p>
-<p><a href="https://portal.londrina.pr.gov.br/" target="_blank" rel="noopener">portal.londrina.pr.gov.br</a></p>
-</div>
-</div>
-</footer>
+<footer><div class="wrap"><span>Fontes: Prefeitura de Londrina, Perfil de Londrina 2026 (dados de 2025) e Inventário do Patrimônio Histórico-Cultural. Endereços das Vilas Culturais conforme o Google Maps. Informações sujeitas a mudança.</span><a href="https://portal.londrina.pr.gov.br/" target="_blank" rel="noopener">portal.londrina.pr.gov.br</a></div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<nav class="pager" id="pager" aria-label="Quadros"></nav>
+
+<dialog id="ficha" aria-labelledby="f-title">
+<div class="dimg" id="f-img"><button class="x" type="button" id="f-close" aria-label="Fechar ficha"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l10 10M14 4L4 14"/></svg></button></div>
+<div class="dbody">
+<div class="kind" id="f-kind"></div>
+<h2 id="f-title"></h2>
+<p id="f-txt"></p>
+<dl class="dl" id="f-dl"></dl>
+<div class="dact"><a class="btn solid" id="f-go" target="_blank" rel="noopener">Como chegar<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><button class="btn" type="button" id="f-share">Copiar link</button></div>
+<div class="toast" id="f-toast" aria-live="polite"></div>
+<p class="dcredit" id="f-credit"></p>
+</div>
+</dialog>
+
 <script>
 {
-const LF = window.L;
-const CATS = {
-  teatro:{nome:"Teatros e palcos", cor:"#c0392b"},
-  museu:{nome:"Museus e patrimônio", cor:"#2f6d43"},
-  biblio:{nome:"Bibliotecas", cor:"#c98a00"},
-  cine:{nome:"Vilas Culturais e cinema", cor:"#2b4c9b"}
-};
-const REG = {centro:"Centro", norte:"Zona Norte", sul:"Zona Sul", leste:"Zona Leste", oeste:"Zona Oeste"};
-/* st: a = aberto, f = fechado temporariamente, g = agendamento, r = verificar funcionamento */
 const L = [
  {id:"ouro",s:"Ouro Verde",cat:"teatro",reg:"centro",lat:-23.310605,lng:-51.1581017,nome:"Cine Teatro Universitário Ouro Verde",end:"Rua Maranhão, 85 - Centro",tel:"(43) 3322-6381",cap:726,st:"a",txt:"Inaugurado em 1952 como cinema, com projeto de Vilanova Artigas. Adquirido pela UEL em 1978 e tombado como patrimônio estadual em 1999, foi reconstruído após o incêndio de 2012."},
  {id:"concha",s:"Concha Acústica",cat:"teatro",reg:"centro",lat:-23.3131357,lng:-51.1578721,nome:"Concha Acústica",end:"Rua Piauí, 130 - Centro",tel:"(43) 3379-7900",cap:500,st:"a",txt:"Palco ao ar livre no coração da cidade, administrado pela CMTU."},
@@ -294,187 +330,155 @@ const L = [
  {id:"triole",s:"Vila Triolé",cat:"cine",reg:"oeste",lat:-23.3033711,lng:-51.1948712,nome:"Vila Triolé Cultural",end:"Rua Etienne Lenoir, 155",tel:null,cap:null,st:"r",txt:"Vila Cultural da Associação dos Profissionais de Arte de Londrina, com oficinas de artes visuais e palhaçaria."},
  {id:"alma",s:"AlmA Brasil",cat:"cine",reg:"sul",lat:-23.3285428,lng:-51.1493477,nome:"Vila Cultural AlmA Brasil",end:"Rua Argentina, 693 - Vila Larsen",tel:null,cap:null,st:"r",txt:"Vila Cultural voltada à cultura popular brasileira, com vivências, oficinas e ações de comunicação comunitária."}
 ];
-const ROTEIRO = [
- ["museuhist","Comece pela antiga Estação Ferroviária, onde funciona o Museu Histórico."],
- ["museuarte","Siga para a antiga Estação Rodoviária, hoje Museu de Arte."],
- ["ouro","Veja a fachada curva do Ouro Verde, obra de Vilanova Artigas."],
- ["biblio","Conheça a Biblioteca Pública, no prédio do antigo Fórum, ao lado da Catedral."],
- ["concha","Termine na Concha Acústica, palco ao ar livre do Centro."]
+const CATS = {teatro:{nome:"Teatro e palco",pl:"Teatros e palcos",cor:"var(--c-teatro)",tint:"#3a1e19"},museu:{nome:"Museu e patrimônio",pl:"Museus e patrimônio",cor:"var(--c-museu)",tint:"#1c2f24"},biblio:{nome:"Biblioteca",pl:"Bibliotecas",cor:"var(--c-biblio)",tint:"#33291a"},cine:{nome:"Vila Cultural e cinema",pl:"Vilas Culturais e cinema",cor:"var(--c-cine)",tint:"#1d2340"}};
+const REG = {centro:"Centro",norte:"Zona Norte",sul:"Zona Sul",leste:"Zona Leste",oeste:"Zona Oeste"};
+const ST = {a:["Acesso público","b-a"],f:["Fechado para reforma","b-f"],g:["Visita com agendamento","b-g"],r:["Confirme o funcionamento","b-r"]};
+const LIC = {"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/deed.pt-br","Domínio público":""};
+/* destaques do reel: foto livre do Wikimedia Commons + ficha técnica com fatos verificados */
+const REEL = [
+ {id:"ouro",titulo:"Ouro Verde",ano:"1952",anoTxt:"Cine Teatro Universitário",file:"Teatro Ouro Verde.jpg",autor:"Cassia Naomi Nakai",lic:"CC BY-SA 4.0",pos:"50% 30%",fatos:[["726","lugares"],["1999","tombado pelo Estado"],["Artigas","projeto de Vilanova Artigas"]]},
+ {id:"museuhist",titulo:"Museu Histórico",ano:"1986",anoTxt:"Na antiga Estação Ferroviária",file:"Antiga estação ferroviaria noturna 2009-01-11 Isack - panoramio.jpg",autor:"Isack Ryuji Minowa",lic:"CC BY-SA 3.0",pos:"50% 55%",fatos:[["1,3 mi","itens no acervo"],["UEL","mantido pela universidade"]]},
+ {id:"catedral",titulo:"Catedral",ano:"Centro",anoTxt:"Catedral Metropolitana",file:"Catedral Metropolitana de Londrina.jpg",autor:"Arquidiocese de Londrina",lic:"CC BY-SA 4.0",pos:"50% 50%",fatos:[["Marco","do centro histórico"],["Vizinha","do Ouro Verde e da Biblioteca"]]},
+ {id:"museuarte",titulo:"Museu de Arte",ano:"1952",anoTxt:"Na antiga Estação Rodoviária",file:"Museu de Arte de Londrina, antiga Estação Rodoviária.jpg",autor:"Cassia Naomi Nakai",lic:"CC BY-SA 4.0",pos:"50% 50%",fatos:[["1948–52","construção do prédio"],["Moderna","marco da arquitetura da cidade"]]},
+ {id:"biblio",titulo:"Biblioteca Pública",ano:"Centro",anoTxt:"No antigo Fórum de Londrina",file:"Biblioteca Pública de Londrina.jpg",autor:"Tatiane Batista dos Santos",lic:"CC BY-SA 4.0",pos:"50% 45%",fatos:[["2","bibliotecas no prédio"],["Zaqueu","teatro no mesmo prédio"]]},
+ {id:"concha",titulo:"Concha Acústica",ano:"Ao ar livre",anoTxt:"Rua Piauí, Centro",file:"Concha Acústica.JPG",autor:"Marcos Guerra",lic:"Domínio público",pos:"50% 55%",fatos:[["500","lugares"],["CMTU","administração"]]},
+ {id:"lago",titulo:"Palco Flutuante",ano:"Ao ar livre",anoTxt:"Lago Igapó I",file:"Lago Igapó Londrina (cropped).jpg",autor:"Vinícius E. M.",lic:"CC BY 2.0",pos:"50% 60%",fatos:[["200","lugares"],["Igapó","cartão-postal da cidade"]]},
+ {id:"zerao",titulo:"Zerão",ano:"Ao ar livre",anoTxt:"Anfiteatro Rev. Jonas Dias Martins",file:"Zerão2.JPG",autor:"Marcos Guerra",lic:"Domínio público",pos:"50% 55%",fatos:[["6.000","lugares, o maior palco"],["Moringão","logo ao lado"]]}
 ];
-const ST = {a:["Aberto ao público","b-open"], f:["Fechado temporariamente","b-closed"], g:["Visita com agendamento","b-book"], r:["Verifique o funcionamento","b-book"]};
-const ICON = {
-  teatro:'<path d="M-5 -4 q5 -3 10 0 v4 q0 6 -5 6 q-5 0 -5 -6 Z" fill="#fff"/><circle cx="-2" cy="-1" r="1" fill="CLR"/><circle cx="2" cy="-1" r="1" fill="CLR"/><path d="M-2 2 q2 2 4 0" stroke="CLR" stroke-width="1.2" fill="none"/>',
-  museu:'<path d="M-6 -3 L0 -7 L6 -3 Z M-5 -2 h2 v6 h-2 Z M-1 -2 h2 v6 h-2 Z M3 -2 h2 v6 h-2 Z M-6 4.5 h12 v2 h-12 Z" fill="#fff"/>',
-  biblio:'<path d="M-6 -5 q3 -1 6 1 v10 q-3 -2 -6 -1 Z M6 -5 q-3 -1 -6 1 v10 q3 -2 6 -1 Z" fill="#fff"/>',
-  cine:'<rect x="-6" y="-5" width="12" height="10" rx="1.5" fill="#fff"/><path d="M-6 -2 h12 M-6 2 h12" stroke="CLR" stroke-width="1.2"/><path d="M-2 -4.5 v9 M2 -4.5 v9" stroke="CLR" stroke-width="1"/>'
-};
-const pinSVG = (p,num) => `<svg width="34" height="44" viewBox="-17 -40 34 44" aria-hidden="true"><path d="M0 2 L-9 -12 A15 15 0 1 1 9 -12 Z" fill="${CATS[p.cat].cor}" stroke="#fff" stroke-width="2.5"/><g transform="translate(0 -24)">${ICON[p.cat].replaceAll("CLR",CATS[p.cat].cor)}</g>${num?`<g transform="translate(12 -36)"><circle r="9" fill="#b8322a" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">${num}</text></g>`:""}</svg>`;
+const FEST = [
+ {n:"FILO",d:"12 a 28 jun.",m:[6,6],c:"#e0533f",t:"Festival Internacional de Londrina: teatro, dança e circo, com mais de 50 atrações nacionais e internacionais e parte gratuita."},
+ {n:"FIML",d:"10 a 19 jul.",m:[7,7],c:"#8aa6ff",t:"Festival Internacional de Música de Londrina, na 46ª edição: concertos em teatros e no circuito de bares."},
+ {n:"Matsuri",d:"4 a 7 set.",m:[9,9],c:"#e3b04b",t:"Londrina Matsuri, Festival da Primavera, 22ª edição: cultura japonesa e asiática, com o Bon Odori."},
+ {n:"Kinoarte",d:"30 out. a 8 nov.",m:[10,11],c:"#6fbf8b",t:"Festival Kinoarte de Cinema, de curtas-metragens, com sessões no Espaço Villa Rica."}
+];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => n.toLocaleString("pt-BR");
-const gmaps = p => "https://www.google.com/maps/dir/?api=1&destination=" + p.lat + "," + p.lng;
-const state = {cats:new Set(Object.keys(CATS)), q:"", reg:"", sel:"ouro", route:false, zoom:false};
-const naRota = new Set(ROTEIRO.map(r=>r[0]));
+const byId = id => L.find(p=>p.id===id);
+const foto = (f,w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + w;
+const pagina = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replaceAll(" ","_"));
+const rota = p => "https://www.google.com/maps/dir/?api=1&destination=" + p.lat + "," + p.lng;
+const arrow = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>';
+const creditoHTML = r => `Foto: <a href="${pagina(r.file)}" target="_blank" rel="noopener">${esc(r.autor)}</a> · ${LIC[r.lic]?`<a href="${LIC[r.lic]}" target="_blank" rel="noopener">${esc(r.lic)}</a>`:esc(r.lic)} · Wikimedia Commons`;
 
+/* números da abertura */
 {
   const n = c => L.filter(p=>p.cat===c).length;
-  const lugares = L.reduce((t,p)=>t+(p.cap||0),0);
-  $("stats").innerHTML = [[L.length,"espaços no mapa"],[n("teatro"),"teatros e palcos"],[n("biblio"),"bibliotecas"],[fmt(lugares),"lugares em plateias"]]
-    .map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
-  $("legend").innerHTML = Object.values(CATS).map(c=>`<span><i style="background:${c.cor}"></i>${c.nome}</span>`).join("");
-  $("reg").innerHTML += Object.entries(REG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+  $("counts").innerHTML = [[L.length,"espaços"],[n("teatro"),"teatros e palcos"],[n("museu"),"museus e patrimônio"],[n("biblio"),"bibliotecas"]]
+    .map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
 }
 
-function visiveis(){
-  const q = state.q.trim().toLowerCase();
-  return L.filter(p=>state.cats.has(p.cat) && (!state.reg || p.reg===state.reg) && (!q || (p.nome+" "+p.end+" "+p.s).toLowerCase().includes(q)));
-}
-const apagado = (p,vis) => state.route ? !naRota.has(p.id) : !vis.has(p.id);
+/* reel */
+$("reel").innerHTML = REEL.map((r,i)=>{
+  const p = byId(r.id), s = ST[p.st], n = String(i+1).padStart(2,"0");
+  return `<article class="frame" id="q-${r.id}" data-i="${i}" style="--tint:${CATS[p.cat].tint}" aria-labelledby="h-${r.id}">
+<img src="${foto(r.file,i<2?1920:1600)}" alt="${esc(p.nome)}" style="object-position:${r.pos}" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" onerror="this.remove()">
+<div class="fin">
+<div class="yr">${esc(r.ano)}<small>${esc(r.anoTxt)}</small></div>
+<ul class="facts">${r.fatos.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}</ul>
+<div class="ttl"><h2 id="h-${r.id}">${esc(r.titulo)}</h2>
+<dl class="ficha meta"><dt>Tipo</dt><dd>${esc(CATS[p.cat].nome)}</dd><dt>Região</dt><dd>${esc(REG[p.reg])}</dd></dl></div>
+<div class="act"><span class="badge ${s[1]}">${s[0]}</span><button class="btn" type="button" data-open="${p.id}">Ver informações ${arrow}</button><p class="credit">${creditoHTML(r)}</p></div>
+</div>
+<span class="sr">Quadro ${n} de ${String(REEL.length).padStart(2,"0")}</span>
+</article>`;
+}).join("");
 
-/* ===== Mapa de ruas (Leaflet) ===== */
-let mapa = null, marcadores = {}, rota = null, modo = "ruas";
-const CENTRO_BOUNDS = [[-23.3160,-51.1660],[-23.3070,-51.1530]];
-const CIDADE_BOUNDS = [[-23.3760,-51.2270],[-23.2560,-51.1360]];
-function iniciarLeaflet(){
-  if(!LF || !LF.map) return false;
-  const escuro = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme!=="light" || document.documentElement.dataset.theme==="dark";
-  mapa = LF.map("map",{zoomControl:true,scrollWheelZoom:false,attributionControl:true});
-  mapa.fitBounds(CIDADE_BOUNDS);
-  let erros = 0, ok = 0;
-  const camada = LF.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/"+(escuro?"dark_all":"voyager")+"/{z}/{x}/{y}{r}.png",{
-    maxZoom:19, subdomains:"abcd",
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(mapa);
-  camada.on("tileload",()=>ok++);
-  camada.on("tileerror",()=>{erros++; if(erros>=4 && ok===0) usarEsquematico();});
-  setTimeout(()=>{ if(ok===0 && modo==="ruas") usarEsquematico(); },6000);
-  for(const p of L) {
-    const m = LF.marker([p.lat,p.lng],{icon:LF.divIcon({className:"pinic",html:pinSVG(p,0),iconSize:[34,44],iconAnchor:[17,40]}),keyboard:true,title:p.nome,riseOnHover:true});
-    m.bindTooltip(esc(p.s),{direction:"right",offset:[12,-22],className:"tip",permanent:true});
-    m.on("click",()=>selecionar(p.id,false));
-    m.addTo(mapa); marcadores[p.id]=m;
-  }
-  mapa.on("zoomend",()=>{ $("map").classList.toggle("nolabels", mapa.getZoom()<15); });
-  $("map").classList.add("nolabels");
-  return true;
-}
-function pinsLeaflet(){
-  const vis = new Set(visiveis().map(p=>p.id));
-  for(const p of L){
-    const m = marcadores[p.id]; if(!m) continue;
-    const n = state.route ? ROTEIRO.findIndex(r=>r[0]===p.id)+1 : 0;
-    const dim = apagado(p,vis), sel = p.id===state.sel;
-    m.setIcon(LF.divIcon({className:"pinic"+(dim?" dim":"")+(sel?" sel":""),html:pinSVG(p,n),iconSize:[34,44],iconAnchor:[17,40]}));
-    m.setZIndexOffset(sel?1000:(dim?-500:0));
-    if(dim) m.closeTooltip(); else m.openTooltip();
-  }
-  if(rota){mapa.removeLayer(rota); rota=null;}
-  if(state.route){
-    rota = LF.polyline(ROTEIRO.map(r=>{const p=L.find(x=>x.id===r[0]);return [p.lat,p.lng];}),{color:"#b8322a",weight:4,dashArray:"2 10",lineCap:"round"}).addTo(mapa);
-  }
-}
-
-/* ===== Reserva: mapa esquemático (quando o mapa de ruas não carrega) ===== */
-function usarEsquematico(){
-  if(modo==="esq") return;
-  modo = "esq";
-  if(mapa){mapa.remove(); mapa=null; marcadores={};}
-  $("map").innerHTML = `<svg class="esq" id="esq" viewBox="0 0 1000 700" role="img" aria-label="Mapa esquemático com a posição dos espaços culturais"></svg>`;
-  $("mapnote").textContent = "Mapa simplificado: o mapa de ruas não carregou nesta visualização. As posições são reais; use “Como chegar” para a rota.";
-  pinsEsq();
-}
-const B = {n:-23.2540,s:-23.3780,w:-51.2290,e:-51.1340};
-function proj(p,vb){const [x0,y0,w,h]=vb;return [x0+(p.lng-B.w)/(B.e-B.w)*w, y0+(B.n-p.lat)/(B.n-B.s)*h];}
-function pinsEsq(){
-  const svg=$("esq"); if(!svg) return;
-  const vb = state.zoom ? [0,0,1000,700] : [0,0,1000,700];
-  const bb = state.zoom ? {n:-23.3060,s:-23.3165,w:-51.1700,e:-51.1520} : B;
-  const P = p => [ (p.lng-bb.w)/(bb.e-bb.w)*1000, (bb.n-p.lat)/(bb.n-bb.s)*700 ];
-  const vis = new Set(visiveis().map(p=>p.id));
-  const grid = Array.from({length:21},(_,i)=>`<path d="M${i*50} 0V700M0 ${i*35}H1000" stroke="var(--line)" stroke-width="1"/>`).join("");
-  const lago = state.zoom ? "" : (()=>{const pts=[[-23.3290,-51.1720],[-23.3330,-51.1630],[-23.3360,-51.1560],[-23.3330,-51.1480],[-23.3380,-51.1400]].map(([lat,lng])=>P({lat,lng}).map(v=>v.toFixed(0)).join(","));return `<polyline points="${pts.join(" ")}" fill="none" stroke="#9fd0e6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><text x="${P({lat:-23.343,lng:-51.150})[0]}" y="${P({lat:-23.343,lng:-51.150})[1]}" font-size="16" fill="var(--soft)">Lago Igapó</text>`;})();
-  const pts = L.map(p=>{
-    const [x,y]=P(p); if(x<-20||x>1020||y<-20||y>720) return "";
-    const n = state.route ? ROTEIRO.findIndex(r=>r[0]===p.id)+1 : 0;
-    const dim = apagado(p,vis), sel=p.id===state.sel, show = !dim && (state.zoom ? p.reg==="centro"||p.reg==="leste" : p.reg!=="centro"||sel);
-    return `<g class="ep" data-id="${p.id}" style="cursor:pointer;opacity:${dim?.18:1}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sel?1.3:1})">${pinSVG(p,n).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</g>${show?`<text x="${(x+16).toFixed(1)}" y="${(y-20).toFixed(1)}" font-size="14" font-weight="800" fill="var(--ink)" style="paint-order:stroke;stroke:var(--land);stroke-width:4px">${esc(p.s)}</text>`:""}`;
-  }).join("");
-  const linha = state.route ? `<polyline points="${ROTEIRO.map(r=>P(L.find(x=>x.id===r[0])).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#b8322a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>` : "";
-  svg.innerHTML = `<rect width="1000" height="700" fill="var(--land)"/>${grid}${lago}${linha}${pts}`;
-}
-
-/* ===== Lista, filtros e detalhe ===== */
-function desenharPins(){ if(modo==="ruas" && mapa) pinsLeaflet(); else pinsEsq(); }
-function desenharFiltros(){
-  $("filters").innerHTML = Object.entries(CATS).map(([k,c])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${state.cats.has(k)}"><i style="background:${c.cor}"></i>${c.nome} <small>${L.filter(p=>p.cat===k).length}</small></button>`).join("");
-}
-function desenharLista(){
-  const v = visiveis();
-  $("list").innerHTML = v.length ? v.map(p=>`<button type="button" class="card${p.id===state.sel?" sel":""}" data-id="${p.id}"><i style="background:${CATS[p.cat].cor}"></i><b>${esc(p.nome)}</b><span>${esc(p.end)} · ${REG[p.reg]}</span></button>`).join("")
-    : `<p class="empty">Nenhum espaço encontrado com esses filtros.</p>`;
-}
-function desenharDetalhe(){
-  const p = L.find(x=>x.id===state.sel);
-  if(!p){$("detail").innerHTML = `<p class="empty">Toque em um ponto do mapa ou da lista.</p>`; return;}
-  const s = ST[p.st];
-  $("detail").innerHTML = `<div class="kind" style="color:${CATS[p.cat].cor}">${CATS[p.cat].nome} · ${REG[p.reg]}</div>
-<h3>${esc(p.nome)}</h3>
-<span class="badge ${s[1]}">${s[0]}</span>
-<p>${esc(p.txt)}</p>
-<dl class="facts"><dt>Endereço</dt><dd>${esc(p.end)}</dd>${p.tel?`<dt>Telefone</dt><dd>${esc(p.tel)}</dd>`:""}${p.cap?`<dt>Capacidade</dt><dd>${fmt(p.cap)} lugares</dd>`:""}</dl>
-<a class="btn" href="${gmaps(p)}" target="_blank" rel="noopener">Como chegar</a>`;
-}
-function tudo(){desenharPins();desenharFiltros();desenharLista();desenharDetalhe();}
-function selecionar(id,mover){
-  state.sel=id; desenharPins(); desenharLista(); desenharDetalhe();
-  const p=L.find(x=>x.id===id);
-  if(mover && mapa && p) mapa.panTo([p.lat,p.lng]);
-}
-function sairRota(){state.route=false;$("btnRoute").setAttribute("aria-pressed","false");}
-
-$("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c){selecionar(c.dataset.id,true); if(innerWidth<900) $("map").scrollIntoView({behavior:"smooth",block:"center"});}});
-$("map").addEventListener("click",e=>{const g=e.target.closest && e.target.closest(".ep");if(g)selecionar(g.dataset.id,false);});
-$("filters").addEventListener("click",e=>{
-  const b=e.target.closest(".chip"); if(!b) return;
-  const k=b.dataset.cat;
-  if(state.cats.has(k)&&state.cats.size>1) state.cats.delete(k); else state.cats.add(k);
-  sairRota(); tudo();
-});
-$("q").addEventListener("input",e=>{state.q=e.target.value;sairRota();desenharPins();desenharLista();});
-$("reg").addEventListener("change",e=>{state.reg=e.target.value;sairRota();desenharPins();desenharLista();});
-function setZoom(z){
-  state.zoom=z;
-  $("btnZoom").setAttribute("aria-pressed",String(z));
-  $("btnZoom").textContent = z ? "Ver a cidade toda" : "Ampliar o Centro";
-  if(mapa) mapa.flyToBounds(z?CENTRO_BOUNDS:CIDADE_BOUNDS,{duration:.6}); else pinsEsq();
-}
-$("btnZoom").addEventListener("click",()=>setZoom(!state.zoom));
-$("btnRoute").addEventListener("click",()=>{
-  state.route=!state.route;
-  $("btnRoute").setAttribute("aria-pressed",String(state.route));
-  if(state.route){state.sel=ROTEIRO[0][0]; setZoom(true);}
-  tudo();
-});
-
-$("steps").innerHTML = ROTEIRO.map((r,i)=>{const p=L.find(x=>x.id===r[0]);return `<li><em>${i+1}</em><div><b>${esc(p.nome)}</b><span>${esc(r[1])} ${esc(p.end)}.</span></div></li>`;}).join("");
-
+/* paginação e movimento */
 {
-  const F = [
-    {n:"FILO",d:"12 a 28 de junho",m:[6,6],c:"#c0392b",t:"Festival Internacional de Londrina: teatro, dança e circo, com mais de 50 atrações nacionais e internacionais e parte gratuita."},
-    {n:"FIML",d:"10 a 19 de julho",m:[7,7],c:"#2b4c9b",t:"Festival Internacional de Música de Londrina, na 46ª edição: concertos em teatros e no circuito de bares da cidade."},
-    {n:"Londrina Matsuri",d:"4 a 7 de setembro",m:[9,9],c:"#c98a00",t:"Festival da Primavera, 22ª edição: a cultura japonesa e asiática, com o tradicional Bon Odori."},
-    {n:"Festival Kinoarte",d:"30 out. a 8 nov.",m:[10,11],c:"#2f6d43",t:"Festival Kinoarte de Cinema, de curtas-metragens, com sessões no Espaço Villa Rica."}
-  ];
-  const meses=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-  $("year").innerHTML = meses.map(m=>`<span>${m}</span>`).join("") + F.map(f=>`<div class="frow"><div class="fbar" style="grid-column:${f.m[0]}/${f.m[1]+1};background:${f.c}"><b>${esc(f.n)}</b><span>${esc(f.d)}</span></div></div>`).join("");
-  $("fdesc").innerHTML = F.map(f=>`<div style="border-color:${f.c}"><b>${esc(f.n)}</b>${esc(f.t)}</div>`).join("");
+  const frames = [...document.querySelectorAll(".frame")];
+  const pad = n => String(n).padStart(2,"0");
+  $("pager").innerHTML = `<span id="pg-n">01</span>` + frames.map((f,i)=>`<button type="button" data-go="${f.id}" aria-label="Ir para ${esc(REEL[i].titulo)}"><i></i></button>`).join("") + `<span>${pad(frames.length)}</span>`;
+  $("pager").addEventListener("click",e=>{const b=e.target.closest("button[data-go]"); if(b) document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});});
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pend = false;
+  const tick = () => {
+    pend = false;
+    const vh = innerHeight, mid = vh/2;
+    let atual = -1, melhor = 1e9;
+    frames.forEach((f,i)=>{
+      const r = f.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height/2 - mid);
+      if(d < melhor){melhor = d; atual = i;}
+      if(!reduz && r.bottom > -100 && r.top < vh + 100){
+        const k = Math.min(1, d / vh);
+        f.style.setProperty("--z", (1.02 + k*0.08).toFixed(3));
+      }
+    });
+    const reelR = $("reel").getBoundingClientRect();
+    $("pager").classList.toggle("on", reelR.top < vh*0.5 && reelR.bottom > vh*0.5);
+    $("pg-n").textContent = pad(atual+1);
+    [...$("pager").querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-current", String(i===atual)));
+  };
+  addEventListener("scroll",()=>{ if(!pend){pend=true; requestAnimationFrame(tick);} },{passive:true});
+  addEventListener("resize",tick);
+  tick();
 }
 
-let okLeaflet = false;
-try{ okLeaflet = iniciarLeaflet(); }catch(e){ okLeaflet = false; }
-if(!okLeaflet) usarEsquematico();
-tudo();
+/* todos os espaços */
+const st = {cat:"", q:""};
+$("seg").innerHTML = `<button type="button" data-cat="" aria-pressed="true">Todos</button>` + Object.entries(CATS).map(([k,c])=>`<button type="button" data-cat="${k}" aria-pressed="false"><i style="background:${c.cor}"></i>${c.pl}</button>`).join("");
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function lista(){
+  const q = norm(st.q.trim());
+  const v = L.filter(p=>(!st.cat || p.cat===st.cat) && (!q || norm(p.nome+" "+p.s+" "+p.end+" "+REG[p.reg]).includes(q)));
+  $("count").textContent = v.length===L.length ? `${L.length} espaços` : `${v.length} de ${L.length} espaços`;
+  $("clear").hidden = !st.cat && !st.q;
+  $("list").innerHTML = v.length ? v.map((p,i)=>`<li><button class="row" type="button" data-open="${p.id}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(p.nome)}</span><span class="ty"><i style="background:${CATS[p.cat].cor}"></i>${esc(CATS[p.cat].nome)}</span><span class="rg">${esc(REG[p.reg])}</span>${arrow}</button></li>`).join("")
+    : `<li class="empty">Nenhum espaço com “${esc(st.q)}”${st.cat?` em ${esc(CATS[st.cat].pl.toLowerCase())}`:""}. <button class="linkbtn" type="button" data-clear>Limpar filtros</button></li>`;
+}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; st.cat=b.dataset.cat; [...$("seg").children].forEach(x=>x.setAttribute("aria-pressed",String(x===b))); lista();});
+$("q").addEventListener("input",e=>{st.q=e.target.value; lista();});
+const limpar = () => {st.cat=""; st.q=""; $("q").value=""; [...$("seg").children].forEach((x,i)=>x.setAttribute("aria-pressed",String(i===0))); lista();};
+$("clear").addEventListener("click",limpar);
+$("list").addEventListener("click",e=>{ if(e.target.closest("[data-clear]")) limpar(); });
+lista();
+
+/* festivais */
+{
+  const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  $("months").innerHTML = meses.map(m=>`<span>${m}</span>`).join("");
+  $("lane").innerHTML = FEST.map(f=>`<div class="ev" style="grid-column:${f.m[0]}/${f.m[1]+1};background:${f.c}"><b>${esc(f.n)}</b><span>${esc(f.d)}</span></div>`).join("");
+  $("fdesc").innerHTML = FEST.map(f=>`<div style="border-color:${f.c}"><b>${esc(f.n)}</b>${esc(f.t)}</div>`).join("");
+}
+
+/* créditos das fotos */
+$("photos").innerHTML = REEL.map(r=>`<li>${esc(byId(r.id).s)}: ${creditoHTML(r)}</li>`).join("");
+
+/* ficha */
+const dlg = $("ficha");
+let ultimoFoco = null;
+function abrir(id, atualizarHash=true){
+  const p = byId(id); if(!p) return;
+  const r = REEL.find(x=>x.id===id), s = ST[p.st];
+  ultimoFoco = document.activeElement;
+  $("f-img").style.setProperty("--tint", CATS[p.cat].tint);
+  $("f-img").querySelector("img")?.remove();
+  if(r){const im=new Image(); im.src=foto(r.file,1120); im.alt=p.nome; im.style.objectPosition=r.pos; im.onerror=()=>im.remove(); $("f-img").prepend(im);}
+  $("f-kind").innerHTML = `<span class="meta" style="color:${CATS[p.cat].cor}">${esc(CATS[p.cat].nome)}</span><span class="meta">${esc(REG[p.reg])}</span><span class="badge ${s[1]}">${s[0]}</span>`;
+  $("f-title").textContent = p.nome;
+  $("f-txt").textContent = p.txt;
+  $("f-dl").innerHTML = `<dt>Endereço</dt><dd>${esc(p.end)}</dd>${p.tel?`<dt>Telefone</dt><dd><a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a></dd>`:""}${p.cap?`<dt>Capacidade</dt><dd>${fmt(p.cap)} lugares</dd>`:""}`;
+  $("f-go").href = rota(p);
+  $("f-go").setAttribute("aria-label", "Como chegar: " + p.nome + " (abre o Google Maps)");
+  $("f-credit").innerHTML = r ? creditoHTML(r) : "";
+  $("f-toast").textContent = "";
+  if(!dlg.open) dlg.showModal();
+  if(atualizarHash) try{ history.replaceState(null,"","#"+id); }catch(e){}
+}
+function fechar(){ if(dlg.open) dlg.close(); }
+dlg.addEventListener("close",()=>{ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} if(ultimoFoco) ultimoFoco.focus({preventScroll:true}); });
+dlg.addEventListener("click",e=>{ if(e.target===dlg) fechar(); });
+$("f-close").addEventListener("click",fechar);
+$("f-share").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText(location.href); $("f-toast").textContent="Link copiado. Cole no WhatsApp ou onde quiser."; }
+  catch(e){ $("f-toast").textContent="Não deu para copiar. Copie o endereço da barra do navegador."; }
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]"); if(b) abrir(b.dataset.open);});
+const doHash = () => { const id = location.hash.slice(1); if(id && byId(id)) abrir(id,false); };
+addEventListener("hashchange",doHash);
+doHash();
 }
 </script>
 </body>
