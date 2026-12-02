@@ -127,17 +127,25 @@ p{margin:0 0 12px;max-width:66ch;text-wrap:pretty}
 .empty{padding:28px 0;color:var(--soft)}
 /* festivais */
 .fest{background:var(--bg2)}
-.yearbar{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 18px}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
-.months span{padding:12px 0 10px;text-align:center;color:var(--mute);font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-left:1px solid var(--line)}
-.months span:first-child{border-left:0}
-.lane{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin-top:8px}
-.ev{border-radius:12px;padding:14px 14px 12px;margin:0 3px;color:#0c0b0a;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
-.ev b{font:500 22px/1.05 var(--serif)}
-.ev span{font:600 13px/1.3 var(--sans)}
-.fdesc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
-.fdesc div{border-top:2px solid var(--line);padding-top:12px;color:var(--soft);font-size:15px}
-.fdesc b{display:block;color:var(--ink);font:500 21px/1.2 var(--serif);margin-bottom:4px}
+.ftop{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.fcount{font:500 26px/1 var(--serif)}
+.ftipos{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:14px}
+.ftipos i,.fl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mcol{border-left:1px solid var(--line);padding:0 4px 14px;min-height:190px;display:flex;flex-direction:column;gap:6px}
+.mcol:first-child{border-left:0}
+.mcol span{display:block;text-align:center;padding:12px 0 8px;color:var(--soft);font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.mcol.vazio span{color:#8f877b}
+.chip{display:block;padding:8px 9px;border-radius:9px;background:var(--c);color:#0c0b0a;text-decoration:none;font:600 13px/1.2 var(--sans);transition:transform .2s}
+.chip:hover{transform:translateY(-2px)}
+.fprog{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.fprog li{display:grid;grid-template-columns:170px minmax(0,1fr) 220px;gap:10px 28px;padding:20px 4px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.fprog li:target{background:#1d1a17}
+.fd{font:italic 500 22px/1.15 var(--serif)}
+.fprog b{display:block;font:500 25px/1.15 var(--serif);margin-bottom:4px}
+.fprog p{color:var(--soft);margin:0;font-size:15.5px}
+.fl{color:var(--soft);font-size:14px;text-align:right}
+.fl small{color:var(--mute);font-size:13.5px}
 /* sobre */
 .about .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px}
 .about p{color:var(--soft)}
@@ -182,7 +190,7 @@ dialog[open]{animation:slide .35s cubic-bezier(.16,1,.3,1)}
 .head,.openrow,.about .cols{grid-template-columns:minmax(0,1fr)}
 .head p{justify-self:start}
 .counts{justify-content:flex-start}.counts div{text-align:left}
-.fdesc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fprog li{grid-template-columns:130px minmax(0,1fr)}.fl{grid-column:2;text-align:left}
 .row{grid-template-columns:34px minmax(0,1fr) 22px}
 .row .ty{grid-column:2;grid-row:2}
 .row .rg{display:none}
@@ -194,10 +202,11 @@ dialog[open]{animation:slide .35s cubic-bezier(.16,1,.3,1)}
 .frame{height:auto;min-height:88svh;border-radius:20px}
 .fin{position:relative;min-height:88svh;grid-template-rows:auto 1fr auto auto auto}
 .ttl h2{font-size:clamp(42px,13vw,64px)}
-.months span{font-size:11px;letter-spacing:0}
-.lane{grid-template-columns:minmax(0,1fr);gap:8px}
-.lane .ev{grid-column:1 !important;min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
-.fdesc,.ods{grid-template-columns:minmax(0,1fr)}
+.year{display:none}
+.fprog{margin-top:8px}
+.fprog li{grid-template-columns:minmax(0,1fr);gap:4px}
+.fl{grid-column:1}
+.ods{grid-template-columns:minmax(0,1fr)}
 dialog{width:100%;border-left:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none;transform:none}dialog[open]{animation:none}.btn svg{transition:none}}
@@ -239,9 +248,10 @@ dialog{width:100%;border-left:0}
 
 <section class="band fest" id="festivais" aria-labelledby="t-fest">
 <div class="wrap">
-<div class="head"><h2 id="t-fest">Em cartaz o ano todo</h2><p>Os grandes festivais ocupam teatros, praças e bares da cidade. Datas da edição de 2026; confira a programação nos canais oficiais.</p></div>
-<div class="yearbar"><div class="months" id="months"></div><div class="lane" id="lane"></div></div>
-<div class="fdesc" id="fdesc"></div>
+<div class="head"><h2 id="t-fest">Em cartaz o ano todo</h2><p>Festivais, festas e feiras que ocupam teatros, praças e parques da cidade. Datas da edição de 2026, quando já divulgadas; confira a programação nos canais oficiais.</p></div>
+<div class="ftop"><span class="fcount" id="fcount"></span><div class="ftipos" id="ftipos"></div></div>
+<div class="year" id="months"></div>
+<ol class="fprog" id="fprog"></ol>
 </div>
 </section>
 
@@ -345,11 +355,21 @@ const REEL = [
  {id:"lago",titulo:"Palco Flutuante",ano:"Ao ar livre",anoTxt:"Lago Igapó I",file:"Lago Igapó Londrina (cropped).jpg",autor:"Vinícius E. M.",lic:"CC BY 2.0",pos:"50% 60%",fatos:[["200","lugares"],["Igapó","cartão-postal da cidade"]]},
  {id:"zerao",titulo:"Zerão",ano:"Ao ar livre",anoTxt:"Anfiteatro Rev. Jonas Dias Martins",file:"Zerão2.JPG",autor:"Marcos Guerra",lic:"Domínio público",pos:"50% 55%",fatos:[["6.000","lugares, o maior palco"],["Moringão","logo ao lado"]]}
 ];
+const TIPOS = {teatro:["Teatro e dança","#e0533f"],musica:["Música","#8aa6ff"],cinema:["Cinema","#6fbf8b"],popular:["Festa popular","#e3b04b"],arte:["Arte e literatura","#d7a2e8"],tradicao:["Tradição","#f0b49a"]};
 const FEST = [
- {n:"FILO",d:"12 a 28 jun.",m:[6,6],c:"#e0533f",t:"Festival Internacional de Londrina: teatro, dança e circo, com mais de 50 atrações nacionais e internacionais e parte gratuita."},
- {n:"FIML",d:"10 a 19 jul.",m:[7,7],c:"#8aa6ff",t:"Festival Internacional de Música de Londrina, na 46ª edição: concertos em teatros e no circuito de bares."},
- {n:"Matsuri",d:"4 a 7 set.",m:[9,9],c:"#e3b04b",t:"Londrina Matsuri, Festival da Primavera, 22ª edição: cultura japonesa e asiática, com o Bon Odori."},
- {n:"Kinoarte",d:"30 out. a 8 nov.",m:[10,11],c:"#6fbf8b",t:"Festival Kinoarte de Cinema, de curtas-metragens, com sessões no Espaço Villa Rica."}
+ {n:"Carnaval de Londrina",d:"Fevereiro",m:2,tipo:"popular",local:"Programação da Prefeitura",t:"Carnaval popular organizado pela Secretaria Municipal de Cultura, com blocos e atividades em diferentes formatos."},
+ {n:"ExpoLondrina",d:"10 a 19 abr.",m:4,tipo:"tradicao",local:"Parque Ney Braga",t:"64ª edição da exposição da Sociedade Rural do Paraná: feira do agro, gastronomia do campo e grandes shows."},
+ {n:"FILO",d:"12 a 28 jun.",m:6,tipo:"teatro",local:"Teatros e ruas da cidade",t:"Festival Internacional de Londrina: mais de 50 atrações de teatro, dança e circo, nacionais e internacionais, com parte gratuita."},
+ {n:"Reggae Day",d:"20 jun.",m:6,tipo:"musica",local:"Iate Clube Londrina",t:"Festival de reggae com nomes nacionais e a banda londrinense Mama Quilla na abertura."},
+ {n:"FIML",d:"10 a 19 jul.",m:7,tipo:"musica",local:"Ouro Verde e bares",t:"46º Festival Internacional de Música de Londrina: concertos, cursos e o circuito de bares Giro Londrina."},
+ {n:"Festival DOBRA",d:"Julho",m:7,tipo:"arte",local:"Londrina",t:"Festival de arte impressa: feira com mais de 80 expositores de livros e zines, oficinas e shows gratuitos."},
+ {n:"Festa Julina",d:"31 jul. e 1º ago.",m:7,tipo:"popular",local:"Praça da Bandeira",t:"Primeira edição da festa julina da cidade, com shows, comidas típicas e entrada gratuita."},
+ {n:"Londrina Matsuri",d:"4 a 7 set.",m:9,tipo:"tradicao",local:"Parque Ney Braga",t:"22º Festival da Primavera: mais de 60 atrações de cultura japonesa e asiática, com o Bon Odori de 500 participantes."},
+ {n:"Semana Literária do Sesc",d:"Setembro",m:9,tipo:"arte",local:"Sesc Londrina",t:"Encontro com escritores consagrados e novos nomes, debates e oficinas."},
+ {n:"Tropicadelia",d:"26 set.",m:9,tipo:"musica",local:"Parque Ney Braga",t:"5ª edição do festival de rap, trap, funk, pop e rock. Classificação 18 anos."},
+ {n:"Festival de Dança",d:"Outubro",m:10,tipo:"teatro",local:"Ouro Verde e palcos",t:"Festival de Dança de Londrina, com 17 edições até 2025 e companhias como o Balé Teatro Guaíra."},
+ {n:"Festival Kinoarte",d:"30 out. a 8 nov.",m:10,tipo:"cinema",local:"Espaço Villa Rica",t:"Festival de curtas-metragens com mostras competitivas, oficinas e bate-papos com realizadores."},
+ {n:"Aniversário de Londrina",d:"10 dez.",m:12,tipo:"popular",local:"Cidade toda",t:"A cidade comemora sua fundação; o calendário cultural de fim de ano reuniu quase 200 atividades em dezembro de 2025."}
 ];
 
 const $ = id => document.getElementById(id);
@@ -438,9 +458,10 @@ lista();
 /* festivais */
 {
   const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-  $("months").innerHTML = meses.map(m=>`<span>${m}</span>`).join("");
-  $("lane").innerHTML = FEST.map(f=>`<div class="ev" style="grid-column:${f.m[0]}/${f.m[1]+1};background:${f.c}"><b>${esc(f.n)}</b><span>${esc(f.d)}</span></div>`).join("");
-  $("fdesc").innerHTML = FEST.map(f=>`<div style="border-color:${f.c}"><b>${esc(f.n)}</b>${esc(f.t)}</div>`).join("");
+  $("months").innerHTML = meses.map((m,i)=>{const ev=FEST.filter(f=>f.m===i+1);return `<div class="mcol${ev.length?"":" vazio"}"><span>${m}</span>${ev.map(f=>`<a class="chip" href="#ev-${FEST.indexOf(f)}" style="--c:${TIPOS[f.tipo][1]}">${esc(f.n)}</a>`).join("")}</div>`;}).join("");
+  $("ftipos").innerHTML = Object.values(TIPOS).map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join("");
+  $("fprog").innerHTML = FEST.map((f,i)=>`<li id="ev-${i}"><span class="fd">${esc(f.d)}</span><div><b>${esc(f.n)}</b><p>${esc(f.t)}</p></div><span class="fl"><i style="background:${TIPOS[f.tipo][1]}"></i>${esc(TIPOS[f.tipo][0])}<br><small>${esc(f.local)}</small></span></li>`).join("");
+  $("fcount").textContent = FEST.length + " eventos no ano";
 }
 
 /* créditos das fotos */
