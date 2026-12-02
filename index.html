@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa Cultural de Londrina</title>
+<title>Guia Cultural de Londrina</title>
 <meta name="description" content="Os teatros, museus, bibliotecas e espaços culturais de Londrina-PR em um guia gratuito: história, endereço, capacidade e como chegar.">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="canonical" href="https://mapa-cultural-londrina.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Mapa Cultural de Londrina">
-<meta property="og:title" content="Mapa Cultural de Londrina">
+<meta property="og:site_name" content="Guia Cultural de Londrina">
+<meta property="og:title" content="Guia Cultural de Londrina">
 <meta property="og:description" content="Os teatros, museus, bibliotecas e espaços culturais de Londrina em um só lugar, com história, endereço e como chegar.">
 <meta property="og:url" content="https://mapa-cultural-londrina.vercel.app/">
 <meta property="og:image" content="https://mapa-cultural-londrina.vercel.app/og.png">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mapa Cultural de Londrina","url":"https://mapa-cultural-londrina.vercel.app/","inLanguage":"pt-BR","description":"Guia dos espaços culturais de Londrina-PR."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Guia Cultural de Londrina","url":"https://mapa-cultural-londrina.vercel.app/","inLanguage":"pt-BR","description":"Guia dos espaços culturais de Londrina-PR."}</script>
 <style>
 /* VOICE  occasion: a cidade como um festival de cinema; noturno, quieto, com orgulho
    IDEA   o rolo de filme de uma mostra: cada espaço cultural é um quadro, com ficha técnica e créditos
@@ -53,25 +53,29 @@ p{margin:0 0 12px;max-width:66ch;text-wrap:pretty}
 .top nav a{text-decoration:none;color:var(--soft);font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 0}
 .top nav a:hover{color:var(--ink)}
 /* abertura */
-.open{min-height:min(92svh,860px);display:grid;align-content:end;padding:120px max(4vw,16px) 56px;position:relative;isolation:isolate}
+.open{min-height:min(82svh,780px);display:grid;align-content:end;padding:120px max(4vw,16px) 48px;position:relative;isolation:isolate;overflow:hidden}
+.open>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;z-index:-2;filter:saturate(.85)}
+.open::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c0b0a 4%,#0c0b0ae0 38%,#0c0b0a8c 70%,#0c0b0ab3 100%)}
+.open .ph{position:absolute;right:max(4vw,16px);top:84px;font-size:12.5px;color:var(--soft)}
+.open .ph a{color:var(--soft)}
 .open h1{font-size:clamp(56px,11vw,168px);line-height:.9;text-transform:uppercase;font-weight:500;letter-spacing:-.02em}
 .openrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
 .openrow p{color:var(--soft);font-size:18px;margin:0}
-.counts{display:flex;gap:12px 36px;flex-wrap:wrap;justify-content:flex-end}
-.counts div{text-align:right}
-.counts b{display:block;font:500 44px/1 var(--serif)}
-.counts span{color:var(--mute)}
+.prog{font:italic 500 24px/1.35 var(--serif);color:var(--ink);text-align:right;justify-self:end;max-width:30ch;margin:0}
+.prog a{color:var(--ink)}
 .cue{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--soft);text-decoration:none}
 .cue svg{width:16px;height:16px}
 /* reel */
 .reel{padding:0 max(2.5vw,10px);display:grid;gap:18px}
 .frame{position:relative;height:min(88svh,820px);min-height:560px;border-radius:28px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 70% 30%,var(--tint,#2a2420) 0%,#0e0c0b 70%)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(var(--z,1.04));transition:transform .2s linear;will-change:transform}
-.frame::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0a09e6 0%,#0b0a0999 34%,#0b0a0926 62%,#0b0a0980 100%),linear-gradient(0deg,#0b0a09d9 0%,#0b0a0900 46%)}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0a09e6 0%,#0b0a0999 34%,#0b0a0940 56%,#0b0a09b3 82%,#0b0a09e0 100%),linear-gradient(0deg,#0b0a09d9 0%,#0b0a0900 46%),linear-gradient(180deg,#0b0a09a6 0%,#0b0a0900 24%)}
 .frame::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 120px 30px #000a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .fin{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:clamp(22px,3.4vw,48px)}
 .yr{grid-column:1;font:italic 500 26px/1 var(--serif)}
 .yr small{display:block;margin-top:10px;color:var(--soft);font:600 12.5px/1.5 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+.facts[hidden]{display:none}
+.yr,.facts,.ttl,.credit{text-shadow:0 1px 14px #000,0 0 2px #0008}
 .facts{grid-column:2;grid-row:1/3;justify-self:end;align-self:center;display:grid;gap:26px;text-align:right;list-style:none;margin:0;padding:0}
 .facts li b{display:block;font:500 clamp(30px,3.4vw,46px)/1 var(--serif)}
 .facts li span{display:block;margin-top:6px;color:var(--soft);font:600 12.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
@@ -146,6 +150,7 @@ p{margin:0 0 12px;max-width:66ch;text-wrap:pretty}
 .fprog p{color:var(--soft);margin:0;font-size:15.5px}
 .fl{color:var(--soft);font-size:14px;text-align:right}
 .fl small{color:var(--mute);font-size:13.5px}
+.linkbtn.sm{font-size:13.5px;color:var(--redInk);padding:2px 0}
 /* sobre */
 .about .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px}
 .about p{color:var(--soft)}
@@ -167,6 +172,7 @@ dialog[open]{animation:slide .35s cubic-bezier(.16,1,.3,1)}
 @keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 .dimg{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 70% 30%,var(--tint,#2a2420),#0e0c0b 70%);overflow:hidden}
 .dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dimg.nophoto{aspect-ratio:auto;height:88px;background:linear-gradient(90deg,var(--tint,#2a2420),#0e0c0b)}
 .dimg .x{position:absolute;top:14px;right:14px}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid #efe7da80;background:#0c0b0acc;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .x svg{width:18px;height:18px}
@@ -182,14 +188,14 @@ dialog[open]{animation:slide .35s cubic-bezier(.16,1,.3,1)}
 .dcredit{margin-top:22px;font-size:13px;color:var(--mute)}
 @media(max-width:900px){
 .fin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto}
-.facts{grid-column:1;grid-row:4;justify-self:start;text-align:left;display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:18px;align-self:end}
+.facts{grid-column:1;grid-row:3;justify-self:start;text-align:left;display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:18px;align-self:end}
 .facts li b{font-size:28px}
-.act{grid-column:1;grid-row:3;justify-self:start;justify-items:start;margin-top:18px;order:3}
+.act{grid-column:1;grid-row:4;justify-self:start;justify-items:start;margin-top:22px}
 .ttl{grid-row:2}
 .credit{text-align:left}
 .head,.openrow,.about .cols{grid-template-columns:minmax(0,1fr)}
 .head p{justify-self:start}
-.counts{justify-content:flex-start}.counts div{text-align:left}
+.prog{justify-self:start;text-align:left}
 .fprog li{grid-template-columns:130px minmax(0,1fr)}.fl{grid-column:2;text-align:left}
 .row{grid-template-columns:34px minmax(0,1fr) 22px}
 .row .ty{grid-column:2;grid-row:2}
@@ -214,19 +220,21 @@ dialog{width:100%;border-left:0}
 </head>
 <body>
 <header class="top">
-<a class="brand" href="#inicio">Mapa Cultural <i>de</i> Londrina</a>
+<a class="brand" href="#inicio">Guia Cultural <i>de</i> Londrina</a>
 <nav aria-label="Seções"><a href="#destaques">Destaques</a><a href="#espacos">Todos os espaços</a><a href="#festivais">Festivais</a><a href="#sobre">Sobre</a></nav>
 </header>
 
 <main>
 <section class="open" id="inicio" aria-labelledby="t-open">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Igap%C3%B3%20-%20Londrina%20(cropped).jpg?width=1920" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Igap%C3%B3%20-%20Londrina%20(cropped).jpg?width=960 960w, https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Igap%C3%B3%20-%20Londrina%20(cropped).jpg?width=1920 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async" onerror="this.remove()">
+<p class="ph">Lago Igapó. Foto: <a href="https://commons.wikimedia.org/wiki/File:Lago_Igap%C3%B3_-_Londrina_(cropped).jpg" target="_blank" rel="noopener">Erika</a> · <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" target="_blank" rel="noopener">CC BY 2.0</a></p>
 <h1 id="t-open">Londrina<br>em cartaz</h1>
 <div class="openrow">
 <div>
-<p>Teatros, museus, bibliotecas e Vilas Culturais da cidade, um quadro de cada vez. Toque em “Ver informações” para saber endereço, capacidade, situação e como chegar.</p>
+<p>Teatros, museus, bibliotecas e Vilas Culturais da cidade, um quadro de cada vez. Abra a ficha de cada espaço para ver endereço, capacidade, situação e como chegar.</p>
 <a class="cue" href="#destaques"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>Começar pelos destaques</a>
 </div>
-<div class="counts" id="counts"></div>
+<p class="prog" id="counts"></p>
 </div>
 </section>
 
@@ -348,12 +356,12 @@ const LIC = {"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed
 const REEL = [
  {id:"ouro",titulo:"Ouro Verde",ano:"1952",anoTxt:"Cine Teatro Universitário",file:"Teatro Ouro Verde.jpg",autor:"Cassia Naomi Nakai",lic:"CC BY-SA 4.0",pos:"50% 30%",fatos:[["726","lugares"],["1999","tombado pelo Estado"],["Artigas","projeto de Vilanova Artigas"]]},
  {id:"museuhist",titulo:"Museu Histórico",ano:"1986",anoTxt:"Na antiga Estação Ferroviária",file:"Antiga estação ferroviaria noturna 2009-01-11 Isack - panoramio.jpg",autor:"Isack Ryuji Minowa",lic:"CC BY-SA 3.0",pos:"50% 55%",fatos:[["1,3 mi","itens no acervo"],["UEL","mantido pela universidade"]]},
- {id:"catedral",titulo:"Catedral",ano:"Centro",anoTxt:"Catedral Metropolitana",file:"Catedral Metropolitana de Londrina.jpg",autor:"Arquidiocese de Londrina",lic:"CC BY-SA 4.0",pos:"50% 50%",fatos:[["Marco","do centro histórico"],["Vizinha","do Ouro Verde e da Biblioteca"]]},
- {id:"museuarte",titulo:"Museu de Arte",ano:"1952",anoTxt:"Na antiga Estação Rodoviária",file:"Museu de Arte de Londrina, antiga Estação Rodoviária.jpg",autor:"Cassia Naomi Nakai",lic:"CC BY-SA 4.0",pos:"50% 50%",fatos:[["1948–52","construção do prédio"],["Moderna","marco da arquitetura da cidade"]]},
- {id:"biblio",titulo:"Biblioteca Pública",ano:"Centro",anoTxt:"No antigo Fórum de Londrina",file:"Biblioteca Pública de Londrina.jpg",autor:"Tatiane Batista dos Santos",lic:"CC BY-SA 4.0",pos:"50% 45%",fatos:[["2","bibliotecas no prédio"],["Zaqueu","teatro no mesmo prédio"]]},
- {id:"concha",titulo:"Concha Acústica",ano:"Ao ar livre",anoTxt:"Rua Piauí, Centro",file:"Concha Acústica.JPG",autor:"Marcos Guerra",lic:"Domínio público",pos:"50% 55%",fatos:[["500","lugares"],["CMTU","administração"]]},
- {id:"lago",titulo:"Palco Flutuante",ano:"Ao ar livre",anoTxt:"Lago Igapó I",file:"Lago Igapó Londrina (cropped).jpg",autor:"Vinícius E. M.",lic:"CC BY 2.0",pos:"50% 60%",fatos:[["200","lugares"],["Igapó","cartão-postal da cidade"]]},
- {id:"zerao",titulo:"Zerão",ano:"Ao ar livre",anoTxt:"Anfiteatro Rev. Jonas Dias Martins",file:"Zerão2.JPG",autor:"Marcos Guerra",lic:"Domínio público",pos:"50% 55%",fatos:[["6.000","lugares, o maior palco"],["Moringão","logo ao lado"]]}
+ {id:"catedral",titulo:"Catedral",ano:"",anoTxt:"Catedral Metropolitana",file:"Catedral Metropolitana de Londrina.jpg",autor:"Arquidiocese de Londrina",lic:"CC BY-SA 4.0",pos:"50% 50%",fatos:[]},
+ {id:"museuarte",titulo:"Museu de Arte",ano:"1952",anoTxt:"Na antiga Estação Rodoviária",file:"Museu de Arte de Londrina, antiga Estação Rodoviária.jpg",autor:"Cassia Naomi Nakai",lic:"CC BY-SA 4.0",pos:"50% 50%",fatos:[["1948–52","construção do prédio"]]},
+ {id:"biblio",titulo:"Biblioteca Pública",ano:"",anoTxt:"No antigo Fórum de Londrina",file:"Biblioteca Pública de Londrina.jpg",autor:"Tatiane Batista dos Santos",lic:"CC BY-SA 4.0",pos:"50% 45%",fatos:[["2","bibliotecas no mesmo prédio"]]},
+ {id:"concha",titulo:"Concha Acústica",ano:"",anoTxt:"Palco ao ar livre",file:"Concha Acústica.JPG",autor:"Marcos Guerra",lic:"Domínio público",pos:"50% 55%",fatos:[["500","lugares"]]},
+ {id:"lago",titulo:"Palco Flutuante",ano:"",anoTxt:"Lago Igapó I",file:"Lago Igapó Londrina (cropped).jpg",autor:"Vinícius E. M.",lic:"CC BY 2.0",pos:"50% 60%",fatos:[["200","lugares"]]},
+ {id:"zerao",titulo:"Zerão",ano:"",anoTxt:"Anfiteatro Rev. Jonas Dias Martins",file:"Zerão2.JPG",autor:"Marcos Guerra",lic:"Domínio público",pos:"50% 55%",fatos:[["6.000","lugares, o maior palco da cidade"]]}
 ];
 const TIPOS = {teatro:["Teatro e dança","#e0533f"],musica:["Música","#8aa6ff"],cinema:["Cinema","#6fbf8b"],popular:["Festa popular","#e3b04b"],arte:["Arte e literatura","#d7a2e8"],tradicao:["Tradição","#f0b49a"]};
 const FEST = [
@@ -361,14 +369,14 @@ const FEST = [
  {n:"ExpoLondrina",d:"10 a 19 abr.",m:4,tipo:"tradicao",local:"Parque Ney Braga",t:"64ª edição da exposição da Sociedade Rural do Paraná: feira do agro, gastronomia do campo e grandes shows."},
  {n:"FILO",d:"12 a 28 jun.",m:6,tipo:"teatro",local:"Teatros e ruas da cidade",t:"Festival Internacional de Londrina: mais de 50 atrações de teatro, dança e circo, nacionais e internacionais, com parte gratuita."},
  {n:"Reggae Day",d:"20 jun.",m:6,tipo:"musica",local:"Iate Clube Londrina",t:"Festival de reggae com nomes nacionais e a banda londrinense Mama Quilla na abertura."},
- {n:"FIML",d:"10 a 19 jul.",m:7,tipo:"musica",local:"Ouro Verde e bares",t:"46º Festival Internacional de Música de Londrina: concertos, cursos e o circuito de bares Giro Londrina."},
+ {n:"FIML",d:"10 a 19 jul.",m:7,tipo:"musica",local:"Ouro Verde e bares",sp:"ouro",t:"46º Festival Internacional de Música de Londrina: concertos, cursos e o circuito de bares Giro Londrina."},
  {n:"Festival DOBRA",d:"Julho",m:7,tipo:"arte",local:"Londrina",t:"Festival de arte impressa: feira com mais de 80 expositores de livros e zines, oficinas e shows gratuitos."},
  {n:"Festa Julina",d:"31 jul. e 1º ago.",m:7,tipo:"popular",local:"Praça da Bandeira",t:"Primeira edição da festa julina da cidade, com shows, comidas típicas e entrada gratuita."},
  {n:"Londrina Matsuri",d:"4 a 7 set.",m:9,tipo:"tradicao",local:"Parque Ney Braga",t:"22º Festival da Primavera: mais de 60 atrações de cultura japonesa e asiática, com o Bon Odori de 500 participantes."},
  {n:"Semana Literária do Sesc",d:"Setembro",m:9,tipo:"arte",local:"Sesc Londrina",t:"Encontro com escritores consagrados e novos nomes, debates e oficinas."},
  {n:"Tropicadelia",d:"26 set.",m:9,tipo:"musica",local:"Parque Ney Braga",t:"5ª edição do festival de rap, trap, funk, pop e rock. Classificação 18 anos."},
- {n:"Festival de Dança",d:"Outubro",m:10,tipo:"teatro",local:"Ouro Verde e palcos",t:"Festival de Dança de Londrina, com 17 edições até 2025 e companhias como o Balé Teatro Guaíra."},
- {n:"Festival Kinoarte",d:"30 out. a 8 nov.",m:10,tipo:"cinema",local:"Espaço Villa Rica",t:"Festival de curtas-metragens com mostras competitivas, oficinas e bate-papos com realizadores."},
+ {n:"Festival de Dança",d:"Outubro",m:10,tipo:"teatro",local:"Ouro Verde e palcos",sp:"ouro",t:"Festival de Dança de Londrina, com 17 edições até 2025 e companhias como o Balé Teatro Guaíra."},
+ {n:"Festival Kinoarte",d:"30 out. a 8 nov.",m:10,tipo:"cinema",local:"Espaço Villa Rica",sp:"villarica",t:"Festival de curtas-metragens com mostras competitivas, oficinas e bate-papos com realizadores."},
  {n:"Aniversário de Londrina",d:"10 dez.",m:12,tipo:"popular",local:"Cidade toda",t:"A cidade comemora sua fundação; o calendário cultural de fim de ano reuniu quase 200 atividades em dezembro de 2025."}
 ];
 
@@ -385,18 +393,17 @@ const creditoHTML = r => `Foto: <a href="${pagina(r.file)}" target="_blank" rel=
 /* números da abertura */
 {
   const n = c => L.filter(p=>p.cat===c).length;
-  $("counts").innerHTML = [[L.length,"espaços"],[n("teatro"),"teatros e palcos"],[n("museu"),"museus e patrimônio"],[n("biblio"),"bibliotecas"]]
-    .map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+  $("counts").innerHTML = `Neste guia: ${REEL.length} destaques em foto, <a href="#espacos">${L.length} espaços</a> e <a href="#festivais">${FEST.length} eventos no ano</a>.`;
 }
 
 /* reel */
 $("reel").innerHTML = REEL.map((r,i)=>{
   const p = byId(r.id), s = ST[p.st], n = String(i+1).padStart(2,"0");
   return `<article class="frame" id="q-${r.id}" data-i="${i}" style="--tint:${CATS[p.cat].tint}" aria-labelledby="h-${r.id}">
-<img src="${foto(r.file,i<2?1920:1600)}" alt="${esc(p.nome)}" style="object-position:${r.pos}" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" onerror="this.remove()">
+<img src="${foto(r.file,1600)}" srcset="${foto(r.file,800)} 800w, ${foto(r.file,1280)} 1280w, ${foto(r.file,1920)} 1920w" sizes="(max-width:600px) 100vw, 96vw" alt="${esc(p.nome)}" style="object-position:${r.pos}" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" onerror="this.remove()">
 <div class="fin">
-<div class="yr">${esc(r.ano)}<small>${esc(r.anoTxt)}</small></div>
-<ul class="facts">${r.fatos.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}</ul>
+<div class="yr">${r.ano?`${esc(r.ano)}<small>${esc(r.anoTxt)}</small>`:esc(r.anoTxt)}</div>
+<ul class="facts"${r.fatos.length?"":" hidden"}>${r.fatos.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}</ul>
 <div class="ttl"><h2 id="h-${r.id}">${esc(r.titulo)}</h2>
 <dl class="ficha meta"><dt>Tipo</dt><dd>${esc(CATS[p.cat].nome)}</dd><dt>Região</dt><dd>${esc(REG[p.reg])}</dd></dl></div>
 <div class="act"><span class="badge ${s[1]}">${s[0]}</span><button class="btn" type="button" data-open="${p.id}">Ver informações ${arrow}</button><p class="credit">${creditoHTML(r)}</p></div>
@@ -460,7 +467,7 @@ lista();
   const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   $("months").innerHTML = meses.map((m,i)=>{const ev=FEST.filter(f=>f.m===i+1);return `<div class="mcol${ev.length?"":" vazio"}"><span>${m}</span>${ev.map(f=>`<a class="chip" href="#ev-${FEST.indexOf(f)}" style="--c:${TIPOS[f.tipo][1]}">${esc(f.n)}</a>`).join("")}</div>`;}).join("");
   $("ftipos").innerHTML = Object.values(TIPOS).map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join("");
-  $("fprog").innerHTML = FEST.map((f,i)=>`<li id="ev-${i}"><span class="fd">${esc(f.d)}</span><div><b>${esc(f.n)}</b><p>${esc(f.t)}</p></div><span class="fl"><i style="background:${TIPOS[f.tipo][1]}"></i>${esc(TIPOS[f.tipo][0])}<br><small>${esc(f.local)}</small></span></li>`).join("");
+  $("fprog").innerHTML = FEST.map((f,i)=>`<li id="ev-${i}"><span class="fd">${esc(f.d)}</span><div><b>${esc(f.n)}</b><p>${esc(f.t)}</p></div><span class="fl"><i style="background:${TIPOS[f.tipo][1]}"></i>${esc(TIPOS[f.tipo][0])}<br>${f.sp?`<button class="linkbtn sm" type="button" data-open="${f.sp}">${esc(f.local)}</button>`:`<small>${esc(f.local)}</small>`}</span></li>`).join("");
   $("fcount").textContent = FEST.length + " eventos no ano";
 }
 
@@ -476,7 +483,8 @@ function abrir(id, atualizarHash=true){
   ultimoFoco = document.activeElement;
   $("f-img").style.setProperty("--tint", CATS[p.cat].tint);
   $("f-img").querySelector("img")?.remove();
-  if(r){const im=new Image(); im.src=foto(r.file,1120); im.alt=p.nome; im.style.objectPosition=r.pos; im.onerror=()=>im.remove(); $("f-img").prepend(im);}
+  $("f-img").classList.toggle("nophoto", !r);
+  if(r){const im=new Image(); im.sizes="560px"; im.srcset=foto(r.file,640)+" 640w, "+foto(r.file,1120)+" 1120w"; im.src=foto(r.file,1120); im.alt=p.nome; im.style.objectPosition=r.pos; im.onerror=()=>im.remove(); $("f-img").prepend(im);}
   $("f-kind").innerHTML = `<span class="meta" style="color:${CATS[p.cat].cor}">${esc(CATS[p.cat].nome)}</span><span class="meta">${esc(REG[p.reg])}</span><span class="badge ${s[1]}">${s[0]}</span>`;
   $("f-title").textContent = p.nome;
   $("f-txt").textContent = p.txt;

@@ -1,4 +1,4 @@
-# Mapa Cultural de Londrina
+# Guia Cultural de Londrina
 
 Guia interativo dos teatros, museus, bibliotecas e espaços culturais de Londrina-PR, com endereço, capacidade, situação de funcionamento, rota no Google Maps, roteiro a pé pelo Centro histórico e a agenda anual dos festivais da cidade.
 
@@ -10,7 +10,7 @@ Projeto de Extensão I do curso de Engenharia de Software (Programa de Ação e 
 - "Ver informações" abre a ficha do espaço: endereço, telefone, capacidade, situação e "Como chegar" (Google Maps)
 - Link próprio para cada espaço (ex.: `/#ouro`), com botão "Copiar link"
 - "Todos os espaços": os 32 espaços com filtro por tipo, busca, contador e "Limpar filtros"
-- Linha do tempo dos festivais: FILO, Festival Internacional de Música, Londrina Matsuri e Festival Kinoarte
+- Programação do ano com 13 eventos (FILO, FIML, Matsuri, Kinoarte, ExpoLondrina, Festival de Dança e outros), com calendário por mês
 - Seção "Sobre o projeto" com os ODS da ONU e créditos das fotos
 - Prévia ao compartilhar (`og.png`), ícone na aba, `robots.txt` e `sitemap.xml`
 
@@ -20,7 +20,7 @@ HTML, CSS e JavaScript em um único arquivo (`index.html`), sem dependências ne
 
 ## Design
 
-Revisado com a skill [Impeccable](https://impeccable.style/) (crítica de heurísticas de Nielsen e detector de anti-padrões, sem alertas na versão atual). Contraste AA, navegação por teclado, ficha que fecha com Esc e suporte a "reduzir movimento".
+Revisado com a skill [Impeccable](https://impeccable.style/) (duas rodadas de crítica pelas heurísticas de Nielsen, nota de 26 para 29 de 40, e detector de anti-padrões sem alertas na versão atual). Contraste AA, navegação por teclado, ficha que fecha com Esc e suporte a "reduzir movimento".
 
 ## Como atualizar os dados
 
