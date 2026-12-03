@@ -335,6 +335,7 @@ dialog{width:100%;border-left:0}
 <li><b>Dados</b>Anuário Perfil de Londrina 2026 e Inventário do Patrimônio Histórico-Cultural, organizados em uma lista com filtro e busca.</li>
 <li><b>Tecnologia</b>HTML, CSS e JavaScript, sem servidor. Cada espaço tem um link próprio para compartilhar.</li>
 <li><b>Horários</b>Conferidos em fontes oficiais. O aviso “Aberto agora” usa o horário de Brasília e não considera feriados.</li>
+<li><b>Parceria</b>Projeto de extensão realizado com o Museu da Sociedade Rural do Paraná, que revisou as informações do seu espaço.</li>
 <li><b>Acessibilidade</b>Contraste AA, navegação por teclado, ficha que fecha com Esc e respeito à opção de reduzir movimento.</li>
 </ul>
 <p style="margin-top:22px"><a class="btn" href="https://github.com/GuilhermeTeo/mapa-cultural-londrina" target="_blank" rel="noopener">Ver o código no GitHub<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a></p>
@@ -383,7 +384,7 @@ const L = [
  {id:"catedral",grat:"Entrada gratuita",s:"Catedral",cat:"museu",reg:"centro",lat:-23.3120482,lng:-51.1595039,nome:"Catedral Metropolitana de Londrina",end:"Praça Mal. Floriano Peixoto - Centro",tel:null,cap:null,st:"a",txt:"Principal referência do centro histórico, ao lado do Ouro Verde e da Biblioteca Pública."},
  {id:"capelas",s:"Capelas Mãe de Deus",cat:"museu",reg:"centro",lat:-23.3147855,lng:-51.1596972,nome:"Capelas e Salas Históricas do Colégio Mãe de Deus",end:"Rua Goiás, 830 - Centro",tel:"(43) 3878-6800",cap:null,st:"g",txt:"Capelas e salas históricas do colégio, abertas à visitação com agendamento."},
  {id:"madre",s:"Casa da Memória",cat:"museu",reg:"sul",lat:-23.3362624,lng:-51.1675944,nome:"Casa da Memória Madre Leônia",end:"Rotatória Rodolfo Massaro, 300 - Jd. Cláudia",tel:"(43) 3339-0808",cap:null,st:"a",txt:"Espaço de memória dedicado à Madre Leônia. Nos fins de semana, visita com agendamento."},
- {id:"rural",s:"Museu Sociedade Rural",cat:"museu",reg:"oeste",lat:-23.2886784,lng:-51.2248778,nome:"Museu da Sociedade Rural do Paraná",end:"Av. Tiradentes, 6275 - Pq. Gov. Ney Braga",tel:"(43) 3378-2053",cap:null,st:"g",txt:"A história agrícola do Norte do Paraná, no parque da ExpoLondrina."},
+ {id:"rural",s:"Museu Sociedade Rural",cat:"museu",reg:"oeste",lat:-23.2886784,lng:-51.2248778,nome:"Museu da Sociedade Rural do Paraná",end:"Av. Tiradentes, 6275 - Pq. Gov. Ney Braga",tel:"(43) 99941-3620",cap:null,st:"a",grat:"Entrada gratuita; visitas em grupo com agendamento",aces:"Circulação em nível plano, sem escadas, e banheiro acessível (informado pelo museu, dez. 2026).",txt:"Museu e Aquário que guardam a história do campo e do agronegócio paranaense. Para grupos, oferece a Trilha Rural e oficinas de arte, gratuitas e com agendamento."},
  {id:"mct",s:"Museu de Ciência UEL",cat:"museu",reg:"oeste",lat:-23.3245481,lng:-51.2090382,nome:"Museu de Ciência e Tecnologia e Observatório da UEL",end:"Rod. Celso Garcia Cid, km 380 - Campus UEL",tel:"(43) 3371-4805",cap:null,st:"g",txt:"Ciência e astronomia no campus da UEL, com visitas para escolas e grupos."},
  {id:"lec",s:"Memorial do LEC",cat:"museu",reg:"leste",lat:-23.3083724,lng:-51.1514281,nome:"Memorial do Londrina Esporte Clube",end:"Av. Jorge Casoni, 1900 - Vila Casoni",tel:"(43) 3322-9756",cap:null,st:"a",txt:"A memória do Londrina Esporte Clube, o Tubarão, e do futebol da cidade."},
  {id:"biblio",grat:"Entrada e empréstimo gratuitos",s:"Biblioteca Pública",cat:"biblio",reg:"centro",lat:-23.3124419,lng:-51.1587191,nome:"Biblioteca Pública Municipal Pedro Viriato Parigot de Souza",end:"Av. Rio de Janeiro, 413 - Centro",tel:"(43) 3371-6500",cap:null,st:"a",txt:"Principal biblioteca da cidade, no prédio do antigo Fórum de Londrina."},
@@ -438,7 +439,7 @@ const HOR = {
  cadeiao:{t:"Ter. a sex., 9h às 21h · sáb. e dom., 9h às 18h",h:[[[2,3,4,5],"09:00","21:00"],[[6,0],"09:00","18:00"]]},
  capelas:{t:"Seg. a sex., 8h às 12h e 14h às 18h, com agendamento",h:[[[1,2,3,4,5],"08:00","12:00"],[[1,2,3,4,5],"14:00","18:00"]]},
  madre:{t:"Seg. a sex., 9h30 às 11h30 e 14h30 às 17h30",h:[[[1,2,3,4,5],"09:30","11:30"],[[1,2,3,4,5],"14:30","17:30"]]},
- rural:{t:"Seg. a sex., 9h às 12h e 14h às 17h30, com agendamento",h:[[[1,2,3,4,5],"09:00","12:00"],[[1,2,3,4,5],"14:00","17:30"]]},
+ rural:{t:"Museu: seg. a sex., 8h às 17h30 · Aquário: também sáb. e dom., 9h às 17h",h:[[[1,2,3,4,5],"08:00","17:30"]]},
  mct:{t:"Seg. a sex., 8h às 12h e 14h às 17h, com agendamento",h:[[[1,2,3,4,5],"08:00","12:00"],[[1,2,3,4,5],"14:00","17:00"]]},
  lec:{t:"Seg. a sex., 8h às 12h e 14h às 18h · sáb., 8h às 12h",h:[[[1,2,3,4,5],"08:00","12:00"],[[1,2,3,4,5],"14:00","18:00"],[[6],"08:00","12:00"]]}
 };
@@ -630,7 +631,7 @@ function abrir(id, atualizarHash=true){
   $("f-kind").innerHTML = `<span class="meta" style="color:${CATS[p.cat].cor}">${esc(CATS[p.cat].nome)}</span><span class="meta">${esc(REG[p.reg])}</span><span class="badge ${s[1]}">${s[0]}</span>`;
   $("f-title").textContent = p.nome;
   $("f-txt").textContent = p.txt;
-  $("f-dl").innerHTML = `<dt>Endereço</dt><dd>${esc(p.end)}</dd>${p.tel?`<dt>Telefone</dt><dd><a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a></dd>`:""}${p.cap?`<dt>Capacidade</dt><dd>${fmt(p.cap)} lugares</dd>`:""}<dt>Horário</dt><dd>${esc(horarioTxt(p))}${sit?`<br><span class="${sit.aberto?"okn":"offn"}">${sit.aberto?'<i class="dot"></i>':""}${esc(sit.txt)}</span>`:""}</dd>${p.grat?`<dt>Entrada</dt><dd>${esc(p.grat)}</dd>`:""}<dt>Acessibilidade</dt><dd>Ainda não verificada pelo guia. Antes de ir, pergunte ${p.tel?`pelo <a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a> `:""}se há rampa ou elevador, banheiro adaptado, lugar reservado e Libras ou audiodescrição.</dd>`;
+  $("f-dl").innerHTML = `<dt>Endereço</dt><dd>${esc(p.end)}</dd>${p.tel?`<dt>Telefone</dt><dd><a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a></dd>`:""}${p.cap?`<dt>Capacidade</dt><dd>${fmt(p.cap)} lugares</dd>`:""}<dt>Horário</dt><dd>${esc(horarioTxt(p))}${sit?`<br><span class="${sit.aberto?"okn":"offn"}">${sit.aberto?'<i class="dot"></i>':""}${esc(sit.txt)}</span>`:""}</dd>${p.grat?`<dt>Entrada</dt><dd>${esc(p.grat)}</dd>`:""}<dt>Acessibilidade</dt><dd>${p.aces?esc(p.aces):`Ainda não verificada pelo guia. Antes de ir, pergunte ${p.tel?`pelo <a href="tel:+55${p.tel.replace(/\D/g,"")}">${esc(p.tel)}</a> `:""}se há rampa ou elevador, banheiro adaptado, lugar reservado e Libras ou audiodescrição.`}</dd>`;
   $("f-go").href = rota(p);
   $("f-go").setAttribute("aria-label", "Como chegar: " + p.nome + " (abre o Google Maps)");
   $("f-credit").innerHTML = r ? creditoHTML(r) : "";
